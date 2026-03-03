@@ -18,7 +18,9 @@ public static class MauiProgram
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
-
+		// Register your View and ViewModel
+		builder.Services.AddTransient<Views.MainPage>();
+		builder.Services.AddTransient<ViewModels.MainPageViewModel>();
 		return builder.Build();
 	}
 }
