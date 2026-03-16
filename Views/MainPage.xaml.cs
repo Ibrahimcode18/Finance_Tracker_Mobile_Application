@@ -4,9 +4,9 @@ namespace FinanceTrackerApp.Views;
 
 public partial class MainPage : ContentPage
 {
-    public MainPage()
+    public MainPage(MainPageViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new MainPageViewModel(); // This links the UI to your logic!
+        BindingContext = viewModel; // This links the UI to your logic!
     }
 }

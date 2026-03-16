@@ -3,12 +3,31 @@
     x:Class="FinanceTrackerApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:FinanceTrackerApp.Views"
-    Title="FinanceTrackerApp">
-
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+    xmlns:views="clr-namespace:FinanceTrackerApp.Views"
+    Title="FinanceTrackerApp"
+    BackgroundColor="#FF232327"
+    Shell.TabBarBackgroundColor="#FF2F2D37"
+    Shell.TabBarTitleColor="White"
+    Shell.TitleColor="White"
+    Shell.TabBarUnselectedColor="Azure">
+    <Tab Title="Home">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:HomePage}"
+            Route="HomePage" />
+    </Tab>
+    <Tab Title="Transactions">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:TransactionsPage}"
+            Route="TransactionsPage" />
+    </Tab>
+    <Tab Title="Budget">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:BudgetPage}"
+            Route="BudgetPage" />
+    </Tab>
+    <Tab Title="Profile">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:ProfilePage}"
+            Route="ProfilePage" />
+    </Tab>
 </Shell>
