@@ -1,4 +1,3 @@
-using System;
 using FinanceTrackerApp.ViewModels;
 
 namespace FinanceTrackerApp.Views;
