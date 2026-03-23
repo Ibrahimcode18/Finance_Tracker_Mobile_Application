@@ -6,8 +6,8 @@
              x:DataType="viewmodels:HomePageViewModel"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              Title="Home"
-             BackgroundColor="#0F172A">
-    <Grid Padding="20" RowSpacing="24">
+             BackgroundColor="#FF070B2C"> 
+    <Grid Padding="20" RowSpacing="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -26,6 +26,7 @@
                 <Label Text="{Binding UserInitials}" TextColor="#0F172A" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold" FontSize="16"/>
             </Border>
         </Grid>
+
         <Border Grid.Row="1" BackgroundColor="#782D856C" StrokeShape="RoundRectangle 10" Padding="15" StrokeThickness="0">
             <VerticalStackLayout Spacing="8" >
                 <Label Text="Total Balance"
@@ -53,9 +54,11 @@
                 </Grid>
             </VerticalStackLayout>
         </Border>
+
         <Border Grid.Row="2">
 
         </Border>
+        
         <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="16">
             <Border Grid.Column="0" BackgroundColor="#1143F43A" StrokeShape="RoundRectangle 15" StrokeThickness="1" Stroke="#FF50CE26">
                 <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center" Padding="10,15">
@@ -77,8 +80,53 @@
             </Border>
         </Grid>
         
-        <Border Grid.Row="4" Margin="0,10,0,0" BackgroundColor="#782D856C" StrokeShape="RoundRectangle 10" Padding="15" StrokeThickness="0">
-            
+        <Border Grid.Row="4" Margin="0,5,0,0" BackgroundColor="#0F172A" 
+            StrokeShape="RoundRectangle 15" Padding="15" 
+            StrokeThickness="1" Stroke="#FF473F7D">
+            <VerticalStackLayout Spacing="10">                
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Recent" FontSize="20" FontAttributes="Bold" 
+                        TextColor="White" VerticalOptions="Center"/>
+                    <Label Text="See all.." TextColor="#34D399" 
+                        FontAttributes="Bold" Grid.Column="1" 
+                        VerticalOptions="Center" FontSize="18" />
+                </Grid>
+
+                <CollectionView ItemsSource="{Binding RecentTransactions}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout BackgroundColor="#0F172A" Padding="10,0" Margin="0,0,0,16">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                            
+                                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Start">
+                                        <Label Text="{Binding Title}" 
+                                               FontAttributes="Bold" 
+                                               TextColor="White" FontSize="16" />
+                                        <Label Text="{Binding TimestampText}"
+                                               FontSize="15" TextColor="#94A3B8" 
+                                               Margin="0,2,0,0" />
+                                    </VerticalStackLayout>
+
+                                    <Label Grid.Column="2" 
+                                        Text="{Binding Amount, StringFormat='${0:N2}'}" 
+                                        FontAttributes="Bold" 
+                                        FontSize="16" 
+                                        VerticalOptions="Center" 
+                                        HorizontalOptions="End">
+                                        
+                                        <Label.TextColor>#EF4444</Label.TextColor>
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
+                                                <Setter Property="TextColor" Value="#34D399" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
         </Border>
     </Grid>
 </ContentPage>
