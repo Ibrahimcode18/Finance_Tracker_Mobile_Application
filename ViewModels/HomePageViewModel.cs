@@ -8,25 +8,45 @@ namespace FinanceTrackerApp.ViewModels;
 public partial class HomePageViewModel : ObservableObject
 {
     [ObservableProperty]
-    private ObservableCollection<Transaction> transactions;
+    private string _userName = "Ade Molina";
 
     [ObservableProperty]
-    private decimal totalBalance = 10000; // Sample balance
+    private string _userInitials = "AM";
+
+    [ObservableProperty]
+    private decimal _totalBalance = 8420.50m;
+
+    [ObservableProperty]
+    private decimal _totalIncome = 3200.00m;
+
+    [ObservableProperty]
+    private decimal _totalExpenses = 779.50m;
+
+    [ObservableProperty]
+    private double _budgetUsageFraction = 0.65;
+
+    // Transactions List
+   [ObservableProperty]
+    private ObservableCollection<Transaction> _recentTransactions;
+
     public HomePageViewModel()
     {
-        // Sample data for testing
-        Transactions = new ObservableCollection<Transaction>
+        RecentTransactions = new ObservableCollection<Transaction>
         {
-            new Transaction { Title = "Salary", Category = "Income", Amount = 5000, IsIncome = true, Icon = "salary_icon.png" },
-            new Transaction { Title = "Groceries", Category = "Expense", Amount = 150, IsIncome = false, Icon = "groceries_icon.png" },
-            new Transaction { Title = "Electricity Bill", Category = "Expense", Amount = 75, IsIncome = false, Icon = "electricity_icon.png" }
+            new Transaction { Title = "Grocery Store", TimestampText = "Today, 2:30 PM", Amount = -84.50m, IsIncome = false},
+            new Transaction { Title = "Monthly Salary", TimestampText = "Today, 9:00 AM", Amount = 3200.00m, IsIncome = true},
+            new Transaction { Title = "Netflix", TimestampText = "Yesterday", Amount = -15.99m, IsIncome = false}
         };
     }
 
     [RelayCommand]
     private void AddTransaction()
     {
-        // Logic to add a new transaction (e.g., navigate to a new page or show a dialog)
         Console.WriteLine("Add Transaction button clicked!");
+    }
+
+    private void ViewBudget()
+    {
+        Console.WriteLine("View Budget button clicked!");
     }
 }
