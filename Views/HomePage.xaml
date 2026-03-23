@@ -4,57 +4,70 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FinanceTrackerApp.Views.HomePage"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
-             Title="Welcome {Binding me}"
-             BackgroundColor="#FF232327">
-    <Grid Padding="20">
+             Title="Home"
+             BackgroundColor="#0F172A">
+    <Grid Padding="20" RowSpacing="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-
-        <Border Grid.Row="0" BackgroundColor="#FF2F2D37" StrokeShape="RoundRectangle 10" Padding="15">
-            <VerticalStackLayout >
+        
+        <Border Grid.Row="1" BackgroundColor="#782D856C" StrokeShape="RoundRectangle 10" Padding="15" StrokeThickness="0">
+            <VerticalStackLayout Spacing="8" >
                 <Label Text="Total Balance"
-                       FontSize="16"
-                       TextColor="#FFD44D4D" />
+                       FontFamily="OpenSansSemiBold"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Opacity="0.8" />
 
-                <Label Text="$8,250.00"
+                <Label Text="$78888"
                        FontFamily="OpenSansSemiBold"
                        FontSize="42"
                        FontAttributes="Bold"
-                       TextColor="White" />
+                       TextColor="#FF0BE307" />
 
-                <Grid ColumnDefinitions="*, *" Margin="0, 25, 0, 0">    
+                <Grid ColumnDefinitions="*, *" Margin="0, 10, 0, 0">    
                     <VerticalStackLayout Grid.Column="0" Spacing="3">
-                        <Label Text="Income" TextColor="#00E676" FontSize="16" />                  
-                        <Label Text="$3,200.00" TextColor="White" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="Income" TextColor="#34D399" FontSize="16" FontAttributes="Bold" />                  
+                        <Label Text="$5666" TextColor="White" FontSize="20" FontAttributes="Bold" Margin="0,4,0,0" />
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1" Spacing="3">
-                        <Label Text="Expenses" TextColor="#FF5252" FontSize="16" /> 
-                        <Label Text="$779.50" TextColor="White" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="Expenses" TextColor="#FFDB4646" FontSize="16" FontAttributes="Bold" /> 
+                        <Label Text="$8877" TextColor="White" FontSize="20" FontAttributes="Bold" Margin="0,4,0,0" />
                     </VerticalStackLayout>
-
                 </Grid>
             </VerticalStackLayout>
         </Border>
-        <Border Grid.Row="1">
+        <Border Grid.Row="2">
 
         </Border>
-        <VerticalStackLayout Grid.Row="2">
-            <Grid ColumnDefinitions="*,*" Margin="0, 10, 0, 10">
-                <Border Grid.Column="0" BackgroundColor="#FF123910" >
-                    <VerticalStackLayout Spacing="5" Padding="10">
-                        <Label Text="+" FontSize="30" TextColor="AliceBlue" HorizontalOptions="Center"/>
-                        <Label Text="Add Transaction"
-                            HorizontalOptions="Center"
-                            TextColor="#00E676" />
-                    </VerticalStackLayout>
-                </Border>
-            </Grid>
-        </VerticalStackLayout>
-        <StackLayout Grid.Row="3" Margin="0,20,0,0" Spacing="15">
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Border Grid.Column="0" BackgroundColor="#1143F43A" StrokeShape="RoundRectangle 15" StrokeThickness="1" Stroke="#FF50CE26">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center" Padding="10,15">
+                    <Label Text="+" FontSize="30" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="Add Transaction"
+                        HorizontalOptions="Center"
+                        FontSize="14" FontAttributes="Bold"
+                        TextColor="#34D399" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="1" BackgroundColor="#0F172A" StrokeShape="RoundRectangle 15" StrokeThickness="1" Stroke="#FF1C60BF">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center" Padding="10,15">
+                    <Label Text="OO" FontSize="30" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="View Budget"
+                        HorizontalOptions="Center"
+                        FontSize="14" FontAttributes="Bold"
+                        TextColor="#2563EB" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        
+        <StackLayout Grid.Row="4" Margin="0,10,0,0" Spacing="15">
             <Button Text="Add Transaction"
                     BackgroundColor="#FF2F2D37"
                     TextColor="White"
