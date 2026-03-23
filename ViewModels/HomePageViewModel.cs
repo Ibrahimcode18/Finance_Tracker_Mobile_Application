@@ -44,7 +44,7 @@ public partial class HomePageViewModel : ObservableObject
     {
         Console.WriteLine("Add Transaction button clicked!");
     }
-
+    [RelayCommand]
     private void ViewBudget()
     {
         Console.WriteLine("View Budget button clicked!");
