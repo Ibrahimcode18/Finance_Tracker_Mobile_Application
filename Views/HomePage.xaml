@@ -3,10 +3,13 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FinanceTrackerApp.Views.HomePage"
-             x:DataType="viewmodels:HomePageViewModel"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
+             xmlns:models="clr-namespace:FinanceTrackerApp.Models"
+             x:DataType="viewmodels:HomePageViewModel"
+             xmlns:controls="clr-namespace:FinanceTrackerApp.Controls"
              Title="Home"
-             BackgroundColor="#FF070B2C"> 
+             BackgroundColor="#FF070B2C">
+    <ScrollView>
     <Grid Padding="20" RowSpacing="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -55,29 +58,26 @@
             </VerticalStackLayout>
         </Border>
 
-        <Border Grid.Row="2">
-
+        <Border Grid.Row="2" BackgroundColor="#111827" StrokeShape="RoundRectangle 24" Padding="24" StrokeThickness="1" Stroke="#FF473F7D">
+            
         </Border>
         
         <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="16">
-            <Border Grid.Column="0" BackgroundColor="#1143F43A" StrokeShape="RoundRectangle 15" StrokeThickness="1" Stroke="#FF50CE26">
-                <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center" Padding="10,15">
-                    <Label Text="+" FontSize="30" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    <Label Text="Add Transaction"
-                        HorizontalOptions="Center"
-                        FontSize="14" FontAttributes="Bold"
-                        TextColor="#34D399" />
-                </VerticalStackLayout>
-            </Border>
-            <Border Grid.Column="1" BackgroundColor="#0F172A" StrokeShape="RoundRectangle 15" StrokeThickness="1" Stroke="#FF1C60BF">
-                <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center" Padding="10,15">
-                    <Label Text="OO" FontSize="30" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    <Label Text="View Budget"
-                        HorizontalOptions="Center"
-                        FontSize="14" FontAttributes="Bold"
-                        TextColor="#2563EB" />
-                </VerticalStackLayout>
-            </Border>
+           
+            <controls:ActionCard Grid.Column="0" 
+                         IconText="+" 
+                         TitleText="Add Transaction" 
+                         TitleColor="#34D399"
+                         CardStroke="#FF50CE26"
+                         CardBackground="#1143F43A"
+                         Command="{Binding AddTransactionCommand}" /> 
+            <controls:ActionCard Grid.Column="1" 
+                         IconText="OO" 
+                         TitleText="View Budget" 
+                         TitleColor="#2563EB"
+                         CardStroke="#FF1C60BF"
+                         CardBackground="#0F172A"
+                         Command="{Binding ViewBudgetCommand}" /> 
         </Grid>
         
         <Border Grid.Row="4" Margin="0,5,0,0" BackgroundColor="#0F172A" 
@@ -94,7 +94,7 @@
 
                 <CollectionView ItemsSource="{Binding RecentTransactions}">
                     <CollectionView.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate x:DataType="models:Transaction">
                             <VerticalStackLayout BackgroundColor="#0F172A" Padding="10,0" Margin="0,0,0,16">
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
                             
@@ -129,4 +129,5 @@
             </VerticalStackLayout>
         </Border>
     </Grid>
+    </ScrollView> 
 </ContentPage>
