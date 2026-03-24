@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinanceTrackerApp.Controls.ActionCard"
+             x:Name="thisControl">
+
+    <Border BackgroundColor="{Binding CardBackground, Source={x:Reference thisControl}}" StrokeShape="RoundRectangle 15" StrokeThickness="1" Stroke="{Binding CardStroke, Source={x:Reference thisControl}}">
+        
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding Command, Source={x:Reference thisControl}}" />
+        </Border.GestureRecognizers>
+
+        <VerticalStackLayout Spacing="5" InputTransparent="True" HorizontalOptions="Center" VerticalOptions="Center" Padding="10,15">
+            <Label Text="{Binding IconText, Source={x:Reference thisControl}}" 
+                   FontSize="30" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+            
+            <Label Text="{Binding TitleText, Source={x:Reference thisControl}}"
+                   TextColor="{Binding TitleColor, Source={x:Reference thisControl}}" 
+                   FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </Border>
+
+</ContentView>
