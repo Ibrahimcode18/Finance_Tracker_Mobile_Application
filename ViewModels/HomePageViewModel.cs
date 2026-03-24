@@ -2,31 +2,59 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FinanceTrackerApp.Models;
+using System.Threading.Tasks;
 
 namespace FinanceTrackerApp.ViewModels;
 
 public partial class HomePageViewModel : ObservableObject
 {
     [ObservableProperty]
-    private ObservableCollection<Transaction> transactions;
+    public partial string UserName { get; set; }
 
     [ObservableProperty]
-    private decimal totalBalance = 10000; // Sample balance
+    public partial string UserInitials { get; set; }
+
+    [ObservableProperty]
+    public partial decimal TotalBalance { get; set; }
+
+    [ObservableProperty]
+    public partial decimal TotalIncome { get; set; }
+
+    [ObservableProperty]
+    public partial decimal TotalExpenses { get; set; }
+
+    [ObservableProperty]
+    public partial double BudgetUsageFraction { get; set; }
+
+    // Your list declaration (no changes needed from the partial format)
+    [ObservableProperty]
+    public partial ObservableCollection<Transaction> RecentTransactions { get; set; }
+
     public HomePageViewModel()
     {
-        // Sample data for testing
-        Transactions = new ObservableCollection<Transaction>
+        UserName = "Ade Molina";
+        UserInitials = "AM";
+        TotalBalance = 8420.50m;
+        TotalIncome = 3200.00m;
+        TotalExpenses = 779.50m;
+        BudgetUsageFraction = 0.65;
+        
+        RecentTransactions = new ObservableCollection<Transaction>
         {
-            new Transaction { Title = "Salary", Category = "Income", Amount = 5000, IsIncome = true, Icon = "salary_icon.png" },
-            new Transaction { Title = "Groceries", Category = "Expense", Amount = 150, IsIncome = false, Icon = "groceries_icon.png" },
-            new Transaction { Title = "Electricity Bill", Category = "Expense", Amount = 75, IsIncome = false, Icon = "electricity_icon.png" }
+            new Transaction { Title = "Grocery Store", TimestampText = "Today, 2:30 PM", Amount = 84.50m, IsIncome = false},
+            new Transaction { Title = "Monthly Salary", TimestampText = "Today, 9:00 AM", Amount = 3200.00m, IsIncome = true},
+            new Transaction { Title = "Netflix", TimestampText = "Yesterday", Amount = 15.99m, IsIncome = false}
         };
     }
 
     [RelayCommand]
-    private void AddTransaction()
+    private async Task AddTransaction()
     {
-        // Logic to add a new transaction (e.g., navigate to a new page or show a dialog)
-        Console.WriteLine("Add Transaction button clicked!");
+        await Application.Current.MainPage.DisplayAlert("Success", "Add Transaction Clicked!", "OK");
+    }
+    [RelayCommand]
+    private void ViewBudget()
+    {
+        Console.WriteLine("View Budget button clicked!");
     }
 }
