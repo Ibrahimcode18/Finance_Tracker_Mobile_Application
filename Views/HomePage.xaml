@@ -59,7 +59,19 @@
         </Border>
 
         <Border Grid.Row="2" BackgroundColor="#111827" StrokeShape="RoundRectangle 24" Padding="24" StrokeThickness="1" Stroke="#FF473F7D">
-            
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="16">
+                <Label Text="Monthly Budget Usage" TextColor="#6B7280" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+                
+                <Label Text="{Binding BudgetUsageFraction, StringFormat='{0:P0} Used'}" TextColor="#34D399" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                <ProgressBar Progress="{Binding BudgetUsageFraction}" ProgressColor="#34D399" HeightRequest="12" Margin="0,10,0,0" />
+                
+                <Border BackgroundColor="#065F46" StrokeShape="RoundRectangle 16" Padding="12,6" StrokeThickness="0" HorizontalOptions="Center">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                        <Label Text="%" TextColor="#FBBF24" VerticalOptions="Center"/>
+                        <Label Text="Spending Percentage" Grid.Column="1" TextColor="#34D399" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
         </Border>
         
         <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="16">
