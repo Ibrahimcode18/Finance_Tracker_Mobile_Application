@@ -29,6 +29,8 @@ public static class MauiProgram
 		builder.Services.AddTransient<ViewModels.ProfilePageViewModel>();
 		builder.Services.AddTransient<Views.TransactionsPage>();
 		builder.Services.AddTransient<ViewModels.TransactionsPageViewModel>();
+		builder.Services.AddTransient<Views.AddTransactionPage>();
+		builder.Services.AddTransient<ViewModels.AddTransactionPageViewModel>();
 		return builder.Build();
 	}
 }
