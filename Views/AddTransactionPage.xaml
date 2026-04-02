@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinanceTrackerApp.Views.AddTransactionPage"
+             xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
+             x:DataType="viewmodels:AddTransactionPageViewModel"
+             Title="Add Transaction"
+             BackgroundColor="#0F172A">
+             <ScrollView>
+                <VerticalStackLayout Padding="20" Spacing="24">
+                    <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="4">
+                        <Grid ColumnDefinitions="*,*">
+                            
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetAsExpenseCommand}" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
+                                        <Setter Property="BackgroundColor" Value="#FF4D6D" /> </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="Expense" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12"/>
+                            </Border>
+
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetAsIncomeCommand}" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#34D399" /> </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
+                                        <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="Income" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12"/>
+                            </Border>
+                            
+                        </Grid>
+                    </Border>
+
+                    <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 16" StrokeThickness="0" Padding="20,30">
+                        <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                            <Label Text="Amount" TextColor="#94A3B8" HorizontalOptions="Center" />
+                            <Entry Text="{Binding Amount}" 
+                                Keyboard="Numeric" 
+                                FontSize="56" 
+                                FontAttributes="Bold" 
+                                TextColor="White" 
+                                HorizontalTextAlignment="Center" 
+                                Placeholder="0.00" 
+                                PlaceholderColor="#475569" 
+                                BackgroundColor="Transparent"/>
+                            <Label Text="USD · Tap to enter" TextColor="#6B7280" FontSize="12" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <VerticalStackLayout Spacing="16">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Description" TextColor="#94A3B8" FontSize="14" />
+                            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
+                                <Entry Text="{Binding Description}" Placeholder="What did you spend on?" TextColor="White" PlaceholderColor="#6B7280" ClearButtonVisibility="WhileEditing" BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Category" TextColor="#94A3B8" FontSize="14" />
+                            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
+                                <Picker ItemsSource="{Binding Categories}" 
+                                        SelectedItem="{Binding SelectedCategory}" 
+                                        TextColor="White" 
+                                        TitleColor="#6B7280" 
+                                        BackgroundColor="Transparent" 
+                                        Title="Select Category"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Date" TextColor="#94A3B8" FontSize="14" />
+                            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
+                                <DatePicker Date="{Binding TransactionDate}" TextColor="White" BackgroundColor="Transparent" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Button Text="Save Transaction" Command="{Binding SaveTransactionCommand}" 
+                        BackgroundColor="#34D399" TextColor="#0F172A" FontAttributes="Bold"
+                        FontSize="16" CornerRadius="12" HeightRequest="56" Margin="0,16,0,24"
+                    />
+                </VerticalStackLayout>
+             </ScrollView>
+</ContentPage>
