@@ -3,40 +3,45 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FinanceTrackerApp.Views.AddTransactionPage"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
-             x:DataType="viewmodels:AddTransactionViewModel"
+             x:DataType="viewmodels:AddTransactionPageViewModel"
              Title="Add Transaction"
              BackgroundColor="#0F172A">
              <ScrollView>
-                <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="4">
-                    <Grid ColumnDefinitions="*,*">
-                        
-                        <Border Grid.Column="0" StrokeShape="RoundRectangle 10" StrokeThickness="0">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding SetAsExpenseCommand}" />
-                            </Border.GestureRecognizers>
-                            <Border.Triggers>
-                                <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
-                                    <Setter Property="BackgroundColor" Value="#FF4D6D" /> </DataTrigger>
-                                <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
-                                    <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
-                            </Border.Triggers>
-                            <Label Text="Expense" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12"/>
-                        </Border>
+                <VerticalStackLayout Padding="20" Spacing="24">
+                    <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="4">
+                        <Grid ColumnDefinitions="*,*">
+                            
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetAsExpenseCommand}" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
+                                        <Setter Property="BackgroundColor" Value="#FF4D6D" /> </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="Expense" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12"/>
+                            </Border>
 
-                        <Border Grid.Column="1" StrokeShape="RoundRectangle 10" StrokeThickness="0">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding SetAsIncomeCommand}" />
-                            </Border.GestureRecognizers>
-                            <Border.Triggers>
-                                <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
-                                    <Setter Property="BackgroundColor" Value="#2563EB" /> </DataTrigger>
-                                <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
-                                    <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
-                            </Border.Triggers>
-                            <Label Text="Income" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12"/>
-                        </Border>
-                        
-                    </Grid>
-                </Border>
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetAsIncomeCommand}" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#34D399" /> </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
+                                        <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="Income" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12"/>
+                            </Border>
+                            
+                        </Grid>
+                    </Border>
+
+                    
+                    
+                </VerticalStackLayout>
              </ScrollView>
 </ContentPage>
