@@ -40,6 +40,21 @@
                         </Grid>
                     </Border>
 
+                    <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 16" StrokeThickness="0" Padding="20,30">
+                        <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                            <Label Text="Amount" TextColor="#94A3B8" HorizontalOptions="Center" />
+                            <Entry Text="{Binding Amount}" 
+                                Keyboard="Numeric" 
+                                FontSize="56" 
+                                FontAttributes="Bold" 
+                                TextColor="White" 
+                                HorizontalTextAlignment="Center" 
+                                Placeholder="0.00" 
+                                PlaceholderColor="#475569" 
+                                BackgroundColor="Transparent"/>
+                            <Label Text="USD · Tap to enter" TextColor="#6B7280" FontSize="12" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
                     
                     
                 </VerticalStackLayout>
