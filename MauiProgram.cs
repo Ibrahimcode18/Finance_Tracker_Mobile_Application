@@ -18,7 +18,6 @@ public static class MauiProgram
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
-		// Register your View and ViewModel
 		builder.Services.AddTransient<Views.MainPage>();
 		builder.Services.AddTransient<ViewModels.MainPageViewModel>();
 		builder.Services.AddTransient<Views.HomePage>();
@@ -29,6 +28,8 @@ public static class MauiProgram
 		builder.Services.AddTransient<ViewModels.ProfilePageViewModel>();
 		builder.Services.AddTransient<Views.TransactionsPage>();
 		builder.Services.AddTransient<ViewModels.TransactionsPageViewModel>();
+		builder.Services.AddTransient<Views.AddTransactionPage>();
+		builder.Services.AddTransient<ViewModels.AddTransactionPageViewModel>();
 		return builder.Build();
 	}
 }
