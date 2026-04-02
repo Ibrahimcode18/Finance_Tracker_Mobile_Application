@@ -59,5 +59,73 @@
                 TitleColor="#6B7280" BackgroundColor="Transparent" Title="Sort by Category"/>
         </Border>
 
+        <CollectionView Grid.Row="2" ItemsSource="{Binding DisplayedTransactions}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Transaction">
+                    <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 16" 
+                        StrokeThickness="0" Padding="16" Margin="0,0,0,12">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" TextColor="White" 
+                                    FontSize="16" FontAttributes="Bold" />
+                                <Label Text="{Binding TimestampText}" TextColor="#94A3B8" FontSize="12" />
+
+                                <Border StrokeShape="RoundRectangle 8" StrokeThickness="0" 
+                                    Padding="8,4" HorizontalOptions="Start" Margin="0,4,0,0">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="BackgroundColor" Value="#3F1414" />
+                                            <Style.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
+                                                    <Setter Property="BackgroundColor" Value="#064E3B" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Label Text="{Binding Category}" FontSize="12" FontAttributes="Bold">
+                                        <Label.Style>
+                                            <Style TargetType="Label">
+                                                <Setter Property="TextColor" Value="#FCA5A5" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
+                                                        <Setter Property="TextColor" Value="#FF32DC9E" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Label.Style>
+                                    </Label>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center" HorizontalOptions="End">
+                                <Label Text="{Binding Amount, StringFormat='${0:F2}'}" FontSize="20" 
+                                    FontAttributes="Bold" HorizontalOptions="End">
+                                    <Label.Style>
+                                        <Style TargetType="Label">
+                                            <Setter Property="TextColor" Value="#EF4444" />
+                                            <Style.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
+                                                    <Setter Property="TextColor" Value="#34D399" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Label.Style>
+                                </Label>
+                                <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+                                    <Button Text="Edit" 
+                                        Command="{Binding BindingContext.EditTransactionCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
+                                        CommandParameter="{Binding .}" BackgroundColor="#2563EB" FontAttributes="Bold" 
+                                        TextColor="White" FontSize="15" Padding="0" HeightRequest="24" MinimumHeightRequest="0"/>
+                                    <Button Text="Delete" Command="{Binding BindingContext.DeleteTransactionCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
+                                        CommandParameter="{Binding .}" BackgroundColor="#FF4D6D" FontAttributes="Bold" 
+                                        TextColor="White" FontSize="15" Padding="5,0" HeightRequest="24" MinimumHeightRequest="0"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
     </Grid>
 </ContentPage>
