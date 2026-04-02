@@ -124,9 +124,8 @@
                                         FontAttributes="Bold" 
                                         FontSize="16" 
                                         VerticalOptions="Center" 
-                                        HorizontalOptions="End">
-                                        
-                                        <Label.TextColor>#EF4444</Label.TextColor>
+                                        HorizontalOptions="End"
+                                        TextColor="#EF4444">
                                         <Label.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
                                                 <Setter Property="TextColor" Value="#34D399" />
