@@ -2,10 +2,25 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FinanceTrackerApp.Views.TransactionsPage"
+             xmlns:models="clr-namespace:FinanceTrackerApp.Models"
+             xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
+             x:DataType="viewmodels:TransactionsPageViewModel"
+             BackgroundColor="#0F172A"
              Title="Transactions">
-    <VerticalStackLayout>
-        <Label Text="Transactions Page"
-               VerticalOptions="Center"
-               HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid RowDefinitions="Auto, Auto, *" Padding="20">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*, *, *, Auto" ColumnSpacing="8" Margin="0,0,0,16">
+            <Button Grid.Column="0" Text="All" Command="{Binding SetTypeFilterCommand}" 
+                CommandParameter="All" />            
+            <Button Grid.Column="1" Text="Income" Command="{Binding SetTypeFilterCommand}" 
+                CommandParameter="Income" />
+            <Button Grid.Column="2" Text="Expense" Command="{Binding SetTypeFilterCommand}" 
+                CommandParameter="Expense" />             
+            <Button Grid.Column="3" Text="+" 
+                Command="{Binding GoToAddTransactionCommand}" BackgroundColor="#1E293B" 
+                TextColor="#34D399" FontAttributes="Bold" FontSize="20" 
+                WidthRequest="40" HeightRequest="40" CornerRadius="8" Padding="0"/>
+        </Grid>
+
+    </Grid>
 </ContentPage>
