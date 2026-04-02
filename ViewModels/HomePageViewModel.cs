@@ -26,7 +26,6 @@ public partial class HomePageViewModel : ObservableObject
     [ObservableProperty]
     public partial double BudgetUsageFraction { get; set; }
 
-    // Your list declaration (no changes needed from the partial format)
     [ObservableProperty]
     public partial ObservableCollection<Transaction> RecentTransactions { get; set; }
 
@@ -50,7 +49,7 @@ public partial class HomePageViewModel : ObservableObject
     [RelayCommand]
     private async Task AddTransaction()
     {
-        await Application.Current.MainPage.DisplayAlert("Success", "Add Transaction Clicked!", "OK");
+        await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage));
     }
     [RelayCommand]
     private void ViewBudget()
