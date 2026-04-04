@@ -52,8 +52,8 @@ public partial class HomePageViewModel : ObservableObject
         await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage));
     }
     [RelayCommand]
-    private void ViewBudget()
+    private async Task AddBudget()
     {
-        Console.WriteLine("View Budget button clicked!");
+        await Shell.Current.GoToAsync(nameof(Views.AddBudgetPage));
     }
 }
