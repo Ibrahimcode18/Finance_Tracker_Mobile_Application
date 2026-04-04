@@ -7,5 +7,6 @@ public partial class AppShell : Shell
 	{
 		InitializeComponent();
 		Routing.RegisterRoute(nameof(AddTransactionPage), typeof(AddTransactionPage));
+		Routing.RegisterRoute(nameof(AddBudgetPage), typeof(AddBudgetPage));
 	}
 }
