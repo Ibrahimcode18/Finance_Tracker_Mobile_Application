@@ -5,32 +5,34 @@
              x:Class="FinanceTrackerApp.Views.BudgetPage"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              x:DataType="viewmodels:BudgetPageViewModel"
-             Title="Budget"
-             BackgroundColor="#0F172A">
+             Title="Budgets"
+             BackgroundColor="#FF1C1C1C">
     <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20"> 
         <Grid Grid.Row="0" Margin="0,0,0,20">
-            <Border Grid.Column="1" BackgroundColor="#064E3B" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,6">
+            <Border HorizontalOptions="End" BackgroundColor="#064E3B" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,6">
                 <Label Text="{Binding CurrentMonthText}" TextColor="#34D399" FontAttributes="Bold" FontSize="12"/>
             </Border>
         </Grid>
-        <Border Grid.Row="1" BackgroundColor="#0F292E" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="20" Margin="0,0,0,20">
+        
+        <Border Grid.Row="1" BackgroundColor="#782D856C" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="20" Margin="0,0,0,20">
             <VerticalStackLayout Spacing="12">
                 <Grid ColumnDefinitions="*, Auto">
                     <VerticalStackLayout Grid.Column="0">
-                        <Label Text="Total Spent" TextColor="#94A3B8" FontSize="12"/>
+                        <Label Text="Total Spent" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold"/>
                         <Label Text="{Binding TotalSpent, StringFormat='${0:F2}'}" TextColor="White" FontSize="28" FontAttributes="Bold"/>
                     </VerticalStackLayout>
                     
                     <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
-                        <Label Text="Total Budget" TextColor="#94A3B8" FontSize="12" HorizontalOptions="End"/>
+                        <Label Text="Total Budget" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold" HorizontalOptions="End"/>
                         <Label Text="{Binding TotalBudget, StringFormat='${0:F2}'}" TextColor="#34D399" FontSize="24" FontAttributes="Bold" HorizontalOptions="End"/>
                     </VerticalStackLayout>
                 </Grid>
 
-                <ProgressBar Progress="{Binding MasterProgress}" ProgressColor="#3B82F6" BackgroundColor="#1E293B" HeightRequest="8" />
-                <Label Text="{Binding RemainingMasterBudget, StringFormat='${0:0} remaining for this month'}" TextColor="#94A3B8" FontSize="12"/>
+                <ProgressBar Progress="{Binding TotalFractionSpent}" ProgressColor="#3B82F6" BackgroundColor="#1E293B" HeightRequest="8" />
+                <Label Text="{Binding RemainingTotalBudget, StringFormat='${0:F2} remaining for this month'}" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold"/>
             </VerticalStackLayout>
         </Border>
+        
         <CollectionView Grid.Row="2" ItemsSource="{Binding Budgets}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="viewmodels:BudgetViewDisplay">
@@ -41,7 +43,7 @@
                                 
                                 <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
                                     <Label Text="{Binding Category}" TextColor="White" FontSize="16" FontAttributes="Bold"/>
-                                    <Label Text="{Binding SpendText}" TextColor="#94A3B8" FontSize="12"/>
+                                    <Label Text="{Binding SpendText}" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold"/>
                                 </VerticalStackLayout>
 
                                 <Grid Grid.Column="1" VerticalOptions="Center">
@@ -53,14 +55,14 @@
                                         </Border.Triggers>
                                         <Label Text="{Binding PercentageText}" TextColor="{Binding ProgressColor}" FontSize="12" FontAttributes="Bold"/>
                                     </Border>
-                                    
-                                    <Border BackgroundColor="#3F1414" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="8,4" IsVisible="False">
+
+                                    <Border BackgroundColor="#B53F1414" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="8,4" IsVisible="False">
                                         <Border.Triggers>
                                             <DataTrigger TargetType="Border" Binding="{Binding IsOverBudget}" Value="True">
                                                 <Setter Property="IsVisible" Value="True" />
                                             </DataTrigger>
                                         </Border.Triggers>
-                                        <Label Text="Over budget!" TextColor="#EF4444" FontSize="12" FontAttributes="Bold"/>
+                                        <Label Text="Over budget" TextColor="#EF4444" FontSize="12" FontAttributes="Bold"/>
                                     </Border>
                                 </Grid>
                             </Grid>
@@ -72,6 +74,10 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Button />
+        <Button Grid.Row="3" Text="+ Add Budget Category" 
+            Command="{Binding AddBudgetCategoryCommand}" 
+            BackgroundColor="#34D399" TextColor="#064E3B" 
+            FontAttributes="Bold" FontSize="16" CornerRadius="16" 
+            HeightRequest="56" Margin="0,10,0,0"/>
     </Grid>
 </ContentPage>
