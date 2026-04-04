@@ -8,7 +8,7 @@
              x:DataType="viewmodels:HomePageViewModel"
              xmlns:controls="clr-namespace:FinanceTrackerApp.Controls"
              Title="Home"
-             BackgroundColor="#0F172A">
+             BackgroundColor="#FF1C1C1C">
     <ScrollView>
     <Grid Padding="20" RowSpacing="15">
         <Grid.RowDefinitions>
