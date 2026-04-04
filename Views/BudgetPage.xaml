@@ -6,15 +6,30 @@
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              x:DataType="viewmodels:BudgetPageViewModel"
              Title="Budget"
-             BackgroundColor="#FF4A4848">
+             BackgroundColor="#0F172A">
     <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20"> 
         <Grid Grid.Row="0" Margin="0,0,0,20">
             <Border Grid.Column="1" BackgroundColor="#064E3B" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,6">
                 <Label Text="{Binding CurrentMonthText}" TextColor="#34D399" FontAttributes="Bold" FontSize="12"/>
             </Border>
         </Grid>
-        <Border>
+        <Border Grid.Row="1" BackgroundColor="#0F292E" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="20" Margin="0,0,0,20">
+            <VerticalStackLayout Spacing="12">
+                <Grid ColumnDefinitions="*, Auto">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Total Spent" TextColor="#94A3B8" FontSize="12"/>
+                        <Label Text="{Binding TotalSpent, StringFormat='${0:F2}'}" TextColor="White" FontSize="28" FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                    
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                        <Label Text="Total Budget" TextColor="#94A3B8" FontSize="12" HorizontalOptions="End"/>
+                        <Label Text="{Binding TotalBudget, StringFormat='${0:F2}'}" TextColor="#34D399" FontSize="24" FontAttributes="Bold" HorizontalOptions="End"/>
+                    </VerticalStackLayout>
+                </Grid>
 
+                <ProgressBar Progress="{Binding MasterProgress}" ProgressColor="#3B82F6" BackgroundColor="#1E293B" HeightRequest="8" />
+                <Label Text="{Binding RemainingMasterBudget, StringFormat='${0:0} remaining for this month'}" TextColor="#94A3B8" FontSize="12"/>
+            </VerticalStackLayout>
         </Border>
         <CollectionView>
 
