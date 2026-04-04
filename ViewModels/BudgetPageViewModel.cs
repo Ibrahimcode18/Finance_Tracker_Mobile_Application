@@ -24,7 +24,8 @@ public partial class BudgetViewDisplay : ObservableObject
 
 public partial class BudgetPageViewModel : ObservableObject
 {
-    [ObservableProperty] public partial ObservableCollection<BudgetViewDisplay> Budgets { get; set; } = new();
+    [ObservableProperty] 
+    public partial ObservableCollection<BudgetViewDisplay> Budgets { get; set; } = new();
     
     [ObservableProperty] 
     public partial decimal TotalSpent { get; set; }
@@ -59,6 +60,6 @@ public partial class BudgetPageViewModel : ObservableObject
     [RelayCommand]
     private async Task AddBudgetCategory()
     {
-        await Shell.Current.DisplayAlert("Add Budget", "This will open the Add Budget form!", "OK");
+        await Shell.Current.GoToAsync(nameof(Views.AddBudgetPage));
     }
 }
