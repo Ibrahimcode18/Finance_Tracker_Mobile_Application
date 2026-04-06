@@ -17,6 +17,13 @@
         FlyoutItemIsVisible="False"
         Route="Login"
         Shell.FlyoutBehavior="Disabled" />
+    <ShellContent
+        Title="Register"
+        ContentTemplate="{DataTemplate views:RegisterPage}"
+        FlyoutItemIsVisible="False"
+        Route="Register"
+        Shell.FlyoutBehavior="Disabled" />
+        
     <Tab Title="Home">
         <ShellContent
             ContentTemplate="{DataTemplate views:HomePage}"
