@@ -31,6 +31,8 @@ public static class MauiProgram
 		builder.Services.AddSingleton(supabaseClient);
 		builder.Services.AddTransient<Views.MainPage>();
 		builder.Services.AddTransient<ViewModels.MainPageViewModel>();
+		builder.Services.AddSingleton<Views.LoginPage>();
+		builder.Services.AddSingleton<ViewModels.LoginPageViewModel>();
 		builder.Services.AddTransient<Views.HomePage>();
 		builder.Services.AddTransient<ViewModels.HomePageViewModel>();
 		builder.Services.AddTransient<Views.BudgetPage>();
