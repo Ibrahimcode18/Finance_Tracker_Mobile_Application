@@ -6,7 +6,6 @@
              x:DataType="viewmodels:LoginPageViewModel"
              BackgroundColor="#FF1C1C1C">
 
-    <Grid>
         <VerticalStackLayout Spacing="28" Padding="30" VerticalOptions="Center">
             
             <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,0,0,20">
@@ -24,31 +23,34 @@
 
             <Border BackgroundColor="#1E293B" StrokeThickness="0" 
                 StrokeShape="RoundRectangle 12" Padding="16,4">
-                <Entry Text="{Binding Email}" FontSize="20" FontAttributes="Bold" Placeholder="Email address" PlaceholderColor="#6B7280" 
+                <Entry Text="{Binding Email}" FontSize="20" 
+                    FontAttributes="Bold" Placeholder="Email address" 
+                    PlaceholderColor="#6B7280" 
                     TextColor="White" Keyboard="Email"/>
             </Border>
 
-            <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,4">
-                <Entry Text="{Binding Password}" FontSize="20" FontAttributes="Bold" Placeholder="Password" 
-                    PlaceholderColor="#6B7280" TextColor="White" IsPassword="True"/>
+            <Border BackgroundColor="#1E293B" StrokeThickness="0" 
+                StrokeShape="RoundRectangle 12" Padding="16,4">
+                <Entry Text="{Binding Password}" FontSize="20" 
+                    FontAttributes="Bold" Placeholder="Password" 
+                    PlaceholderColor="#6B7280" TextColor="White" 
+                    IsPassword="True"/>
             </Border>
 
             <Button Text="Sign In" Command="{Binding LoginCommand}" 
                 BackgroundColor="#34D399" TextColor="white" 
-                FontAttributes="Bold" FontSize="20" CornerRadius="12" 
-                HeightRequest="56"/>
+                FontAttributes="Bold" FontSize="20" 
+                CornerRadius="12" HeightRequest="56"/>
 
             <ActivityIndicator IsRunning="{Binding IsLoading}" 
                 IsVisible="{Binding IsLoading}" Color="#34D399" 
                 HorizontalOptions="Center"/>
 
             <Button Text="Don't have an account? Sign up" 
-                Command="{Binding RegisterCommand}" 
+                Command="{Binding GoToRegisterPageCommand}" 
                 BackgroundColor="Transparent" 
                 TextColor="#3B82F6" FontSize="18" FontAttributes="Bold"
                 Margin="0,10,0,0"/>
 
         </VerticalStackLayout>
-    </Grid>
-
 </ContentPage>
