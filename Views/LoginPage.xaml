@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinanceTrackerApp.Views.LoginPage"
+             xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
+             x:DataType="viewmodels:LoginPageViewModel"
+             BackgroundColor="#FF1C1C1C">
+
+    <Grid>
+        <VerticalStackLayout Spacing="28" Padding="30" VerticalOptions="Center">
+            
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,0,0,20">
+                <Border BackgroundColor="#FF3CB106" StrokeThickness="0" StrokeShape="RoundRectangle 24" 
+                    HeightRequest="90" WidthRequest="90" HorizontalOptions="Center">
+                    <Label Text="FT" FontSize="60" HorizontalOptions="Center" 
+                        TextColor="white" FontAttributes="Bold"
+                        VerticalOptions="Center"/>
+                </Border>
+                <Label Text="Welcome Back" TextColor="White" FontSize="34" 
+                    FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="Sign in to track your finances" TextColor="#94A3B8" 
+                    FontSize="16" FontAttributes="Bold" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="#1E293B" StrokeThickness="0" 
+                StrokeShape="RoundRectangle 12" Padding="16,4">
+                <Entry Text="{Binding Email}" FontSize="20" FontAttributes="Bold" Placeholder="Email address" PlaceholderColor="#6B7280" 
+                    TextColor="White" Keyboard="Email"/>
+            </Border>
+
+            <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,4">
+                <Entry Text="{Binding Password}" FontSize="20" FontAttributes="Bold" Placeholder="Password" 
+                    PlaceholderColor="#6B7280" TextColor="White" IsPassword="True"/>
+            </Border>
+
+            <Button Text="Sign In" Command="{Binding LoginCommand}" 
+                BackgroundColor="#34D399" TextColor="white" 
+                FontAttributes="Bold" FontSize="20" CornerRadius="12" 
+                HeightRequest="56"/>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                IsVisible="{Binding IsLoading}" Color="#34D399" 
+                HorizontalOptions="Center"/>
+
+            <Button Text="Don't have an account? Sign up" 
+                Command="{Binding RegisterCommand}" 
+                BackgroundColor="Transparent" 
+                TextColor="#3B82F6" FontSize="18" FontAttributes="Bold"
+                Margin="0,10,0,0"/>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>
