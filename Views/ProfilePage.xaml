@@ -20,8 +20,8 @@
                         VerticalOptions="Center"/>
                 </Border>
                 
-                <Label Text="Ade Molina" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
-                <Label Text="ademolina@gmail.com" TextColor="#94A3B8" FontSize="18" HorizontalOptions="Center"/>
+                <Label Text="{Binding Initials}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="{Binding Email}" TextColor="#94A3B8" FontSize="18" HorizontalOptions="Center"/>
                 
             </VerticalStackLayout>
         </Border>
@@ -33,7 +33,7 @@
                     <Label Grid.Column="0" Text="Dark Mode" 
                         TextColor="White" FontSize="16" 
                         FontAttributes="Bold" VerticalOptions="Center"/>
-                    <Switch Grid.Column="1" IsToggled="{Binding IsDarkModeEnabled}" OnColor="#34D399" ThumbColor="White"/>
+                    <Switch Grid.Column="1" IsToggled="{Binding IsDarkMode}" OnColor="#34D399" ThumbColor="White"/>
                 </Grid>
             </Border>
 
@@ -42,7 +42,7 @@
                     <Label Grid.Column="0" Text="Notifications" 
                         TextColor="White" FontSize="16" FontAttributes="Bold" 
                         VerticalOptions="Center"/>
-                    <Switch Grid.Column="1" IsToggled="{Binding IsNotificationsEnabled}" 
+                    <Switch Grid.Column="1" IsToggled="{Binding IsNotifications}" 
                         OnColor="#34D399" ThumbColor="White"/>
                 </Grid>
             </Border>
