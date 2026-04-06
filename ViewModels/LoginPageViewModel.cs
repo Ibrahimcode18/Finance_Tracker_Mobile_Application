@@ -61,8 +61,8 @@ public partial class LoginPageViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task Register()
+    private async Task GoToRegisterPage()
     {
-        // await Shell.Current.GoToAsync(nameof(Views.RegisterPage));
+        await Shell.Current.GoToAsync("//Register");
     }
 }
