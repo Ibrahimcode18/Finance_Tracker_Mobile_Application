@@ -8,7 +8,7 @@ public partial class LoginPageViewModel : ObservableObject
     private readonly Supabase.Client _supabase;
     [ObservableProperty]
     public partial string Email { get; set; }
-    
+
     [ObservableProperty]
     public partial string Password { get; set; }
     [ObservableProperty]
@@ -49,5 +49,10 @@ public partial class LoginPageViewModel : ObservableObject
         {
             IsLoading = false;
         }
+    }
+
+    private async Task Register()
+    {
+        // await Shell.Current.GoToAsync(nameof(Views.RegisterPage));
     }
 }
