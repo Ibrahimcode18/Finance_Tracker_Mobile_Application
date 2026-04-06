@@ -6,6 +6,7 @@ namespace FinanceTrackerApp.ViewModels;
 
 public partial class ProfilePageViewModel : ObservableObject
 {
+    private readonly Supabase.Client _supabase;
     [ObservableProperty]
     public partial string Initials {get; set;} = "AM";
     [ObservableProperty]
@@ -35,8 +36,9 @@ public partial class ProfilePageViewModel : ObservableObject
         }
     }
 
-    public ProfilePageViewModel()
+    public ProfilePageViewModel(Supabase.Client supabase)
     {
+        _supabase = supabase;
         Currencies.Add("USD");
         Currencies.Add("GBP");
         Currencies.Add("NGN");
@@ -46,6 +48,8 @@ public partial class ProfilePageViewModel : ObservableObject
     [RelayCommand]
     private async Task SignOut()
     {
-        await Shell.Current.DisplayAlert("Sign Out", "Do you want to leave?", "OK");
+        await Shell.Current.DisplayAlertAsync("Sign Out", "Do you want to leave?", "OK");
+        await _supabase.Auth.SignOut();
+        await Shell.Current.GoToAsync("//Login");
     }
 }
