@@ -24,26 +24,35 @@ public partial class LoginPageViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
         {
-            await Shell.Current.DisplayAlert("Error", "Please enter your email and password.", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", "Please enter your email and password.", "OK");
             return;
         }
         IsLoading = true;
 
         try
         {
-            var response = await _supabase.Auth.SignInWithPassword(Email, Password);
+            var response = await _supabase.Auth.SignIn(Email, Password);
             if (response.User != null)
             {
-                await Shell.Current.GoToAsync(nameof(Views.HomePage));
-            }
-            else
-            {
-                await Shell.Current.DisplayAlert("Login Failed", "Invalid email or password.", "OK");
+                await Shell.Current.GoToAsync("//HomePage");
             }
         }
-        catch (Exception ex)
+        catch (Exception ex) // AI was used to implement this catch block.
         {
-            await Shell.Current.DisplayAlert("Error", $"An error occurred: {ex.Message}", "OK");
+            string cleanMessage = "An error occurred during login. Please try again.";
+            try
+            {
+                using var jsonDoc = System.Text.Json.JsonDocument.Parse(ex.Message);
+                if (jsonDoc.RootElement.TryGetProperty("msg", out var msgElement))
+                {
+                    cleanMessage = msgElement.GetString();
+                }
+            }
+            catch
+            {
+                cleanMessage = ex.Message;
+            }
+            await Shell.Current.DisplayAlertAsync("Login Failed", cleanMessage, "OK");
         }
         finally
         {
@@ -51,6 +60,7 @@ public partial class LoginPageViewModel : ObservableObject
         }
     }
 
+    [RelayCommand]
     private async Task Register()
     {
         // await Shell.Current.GoToAsync(nameof(Views.RegisterPage));
