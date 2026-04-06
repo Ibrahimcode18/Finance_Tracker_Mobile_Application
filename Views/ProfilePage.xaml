@@ -2,10 +2,74 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FinanceTrackerApp.Views.ProfilePage"
+             xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
+             x:DataType="viewmodels:ProfilePageViewModel"
+             BackgroundColor="#FF1C1C1C"
              Title="Profile">
-    <VerticalStackLayout>
-        <Label Text="Profile Page"
-               VerticalOptions="Center"
-               HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <Border Grid.Row="0" BackgroundColor="#1E293B" StrokeThickness="0" 
+            StrokeShape="RoundRectangle 20" Padding="20" Margin="0,0,0,24">
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                
+                <Border BackgroundColor="#0EA5E9" StrokeThickness="0" 
+                    StrokeShape="RoundRectangle 40" HeightRequest="80" 
+                    WidthRequest="80" HorizontalOptions="Center" Margin="0,0,0,8">
+                    <Label Text="A.M" TextColor="White" FontSize="28" 
+                        FontAttributes="Bold" HorizontalOptions="Center" 
+                        VerticalOptions="Center"/>
+                </Border>
+                
+                <Label Text="{Binding Initials}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="{Binding Email}" TextColor="#94A3B8" FontSize="18" HorizontalOptions="Center"/>
+                
+            </VerticalStackLayout>
+        </Border>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="12">
+            
+            <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Dark Mode" 
+                        TextColor="White" FontSize="16" 
+                        FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Switch Grid.Column="1" IsToggled="{Binding IsDarkMode}" OnColor="#34D399" ThumbColor="White"/>
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Notifications" 
+                        TextColor="White" FontSize="16" FontAttributes="Bold" 
+                        VerticalOptions="Center"/>
+                    <Switch Grid.Column="1" IsToggled="{Binding IsNotifications}" 
+                        OnColor="#34D399" ThumbColor="White"/>
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Currency" TextColor="White" 
+                        FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Grid Grid.Column="1" ColumnDefinitions="Auto, Auto">
+                        <Picker ItemsSource="{Binding Currencies}" 
+                            SelectedItem="{Binding SelectedCurrency, Mode=TwoWay}" 
+                            TextColor="#94A3B8" BackgroundColor="Transparent" 
+                            MinimumWidthRequest="60" ZIndex="2"/>
+                        <Label Grid.Column="1" Text="V" TextColor="#6B7280" 
+                            FontSize="12" VerticalOptions="Center" 
+                            InputTransparent="True" ZIndex="1"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+
+        <Button Grid.Row="2" Text="Sign Out" 
+            Command="{Binding SignOutCommand}" 
+            BackgroundColor="#3F1414" TextColor="#EF4444" 
+            FontAttributes="Bold" FontSize="20" 
+            CornerRadius="16" HeightRequest="56"/>
+
+    </Grid>
 </ContentPage>
