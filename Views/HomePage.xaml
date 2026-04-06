@@ -8,7 +8,7 @@
              x:DataType="viewmodels:HomePageViewModel"
              xmlns:controls="clr-namespace:FinanceTrackerApp.Controls"
              Title="Home"
-             BackgroundColor="#0F172A">
+             BackgroundColor="#FF1C1C1C">
     <ScrollView>
     <Grid Padding="20" RowSpacing="15">
         <Grid.RowDefinitions>
@@ -85,11 +85,11 @@
                          Command="{Binding AddTransactionCommand}" /> 
             <controls:ActionCard Grid.Column="1" 
                          IconText="OO" 
-                         TitleText="View Budget" 
+                         TitleText="Set New Budget" 
                          TitleColor="#2563EB"
                          CardStroke="#FF1C60BF"
                          CardBackground="#0F172A"
-                         Command="{Binding ViewBudgetCommand}" /> 
+                         Command="{Binding AddBudgetCommand}" /> 
         </Grid>
         
         <Border Grid.Row="4" Margin="0,5,0,0" BackgroundColor="#0F172A" 

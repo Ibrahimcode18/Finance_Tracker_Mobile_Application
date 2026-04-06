@@ -5,8 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:FinanceTrackerApp.Views"
     Title="FinanceTrackerApp"
-    BackgroundColor="#FF232327"
-    Shell.TabBarBackgroundColor="#FF2F2D37"
+    Shell.TabBarBackgroundColor="#FF3CB106"
+    Shell.BackgroundColor="#FF3CB106"
     Shell.TabBarTitleColor="White"
     Shell.TitleColor="White"
     Shell.TabBarUnselectedColor="Azure">
