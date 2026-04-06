@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using Supabase;
 
 namespace FinanceTrackerApp;
 
@@ -14,10 +15,20 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+		
+		var options = new SupabaseOptions
+        {
+            AutoRefreshToken = true,
+            AutoConnectRealtime = false,
+            SessionHandler = new Helpers.SessionStorage() 
+        };
+
+        var supabaseClient = new Supabase.Client(Constants.SupabaseUrl, Constants.SupabaseAnonKey, options);
 
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
+		builder.Services.AddSingleton(supabaseClient);
 		builder.Services.AddTransient<Views.MainPage>();
 		builder.Services.AddTransient<ViewModels.MainPageViewModel>();
 		builder.Services.AddTransient<Views.HomePage>();
