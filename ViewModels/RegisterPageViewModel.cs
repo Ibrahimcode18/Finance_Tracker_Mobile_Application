@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FinanceTrackerApp.Models;
 
 namespace FinanceTrackerApp.ViewModels;
 
@@ -42,18 +41,17 @@ public partial class RegisterPageViewModel : ObservableObject
 
         try
         {
-            var session = await _supabase.Auth.SignUp(Email, Password);
-            if (session?.User != null)
+            var signUpOptions = new Supabase.Gotrue.SignUpOptions
             {
-                var newUser = new UserModel
+                Data = new Dictionary<string, object>
                 {
-                    Id = session.User.Id,
-                    FirstName = this.FirstName,
-                    LastName = this.LastName
-                };
-
-                await _supabase.From<UserModel>().Insert(newUser);
-                
+                    { "first_name", this.FirstName },
+                    { "last_name", this.LastName }
+                }
+            };
+            var session = await _supabase.Auth.SignUp(Email, Password, signUpOptions);
+            if (session?.User != null)
+            {   
                 await Shell.Current.GoToAsync("//HomePage");
             }
         } 
