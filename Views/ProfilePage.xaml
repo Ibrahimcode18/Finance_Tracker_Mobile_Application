@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="FinanceTrackerApp.Views.ProfilePage"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              x:DataType="viewmodels:ProfilePageViewModel"
              BackgroundColor="#FF1C1C1C"
              Title="Profile">
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior 
+            EventName="Appearing" 
+            Command="{Binding LoadUserDataCommand}"
+            x:DataType="viewmodels:ProfilePageViewModel" />
+    </ContentPage.Behaviors>
+    
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
 
         <Border Grid.Row="0" BackgroundColor="#1E293B" StrokeThickness="0" 
@@ -15,12 +23,12 @@
                 <Border BackgroundColor="#0EA5E9" StrokeThickness="0" 
                     StrokeShape="RoundRectangle 40" HeightRequest="80" 
                     WidthRequest="80" HorizontalOptions="Center" Margin="0,0,0,8">
-                    <Label Text="A.M" TextColor="White" FontSize="28" 
+                    <Label Text="{Binding Initials}" TextColor="White" FontSize="28" 
                         FontAttributes="Bold" HorizontalOptions="Center" 
                         VerticalOptions="Center"/>
                 </Border>
                 
-                <Label Text="{Binding Initials}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="{Binding Fullname}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
                 <Label Text="{Binding Email}" TextColor="#94A3B8" FontSize="18" HorizontalOptions="Center"/>
                 
             </VerticalStackLayout>
