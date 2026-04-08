@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class AddTransactionPageViewModel : ObservableObject
+public partial class AddTransactionPageViewModel : BaseViewModel
 {
 
     [ObservableProperty]

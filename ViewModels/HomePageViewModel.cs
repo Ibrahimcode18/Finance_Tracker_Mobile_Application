@@ -5,7 +5,7 @@ using FinanceTrackerApp.Models;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class HomePageViewModel : ObservableObject
+public partial class HomePageViewModel : BaseViewModel
 {
     private readonly Supabase.Client _supabase;
     [ObservableProperty]

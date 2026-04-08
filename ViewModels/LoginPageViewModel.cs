@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class LoginPageViewModel : ObservableObject
+public partial class LoginPageViewModel : BaseViewModel
 {
     private readonly Supabase.Client _supabase;
     [ObservableProperty]

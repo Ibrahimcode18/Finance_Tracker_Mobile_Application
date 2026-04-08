@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class ProfilePageViewModel : ObservableObject
+public partial class ProfilePageViewModel : BaseViewModel
 {
     private readonly Supabase.Client _supabase;
     [ObservableProperty]
