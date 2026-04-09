@@ -34,7 +34,7 @@
                     </Border.GestureRecognizers>
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
-                            <Setter Property="BackgroundColor" Value="#34D399" /> </DataTrigger>
+                            <Setter Property="BackgroundColor" Value="#FF05A44C" /> </DataTrigger>
                         <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
                             <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
                     </Border.Triggers>
@@ -112,7 +112,7 @@
         </VerticalStackLayout>
 
         <Button Text="Save Transaction" Command="{Binding SaveTransactionCommand}" 
-            BackgroundColor="#34D399" TextColor="White" FontAttributes="Bold"
+            BackgroundColor="#FF05A44C" TextColor="White" FontAttributes="Bold"
             FontSize="18" CornerRadius="12" HeightRequest="56" Margin="0,16,0,24"
         />
     </VerticalStackLayout>

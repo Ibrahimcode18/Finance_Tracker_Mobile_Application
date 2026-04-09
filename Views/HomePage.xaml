@@ -47,7 +47,7 @@
 
                 <Grid ColumnDefinitions="*, *" Margin="0, 10, 0, 0">    
                     <VerticalStackLayout Grid.Column="0" Spacing="3">
-                        <Label Text="Income" TextColor="#34D399" FontSize="16" FontAttributes="Bold" />                  
+                        <Label Text="Income" TextColor="#FF05A44C" FontSize="16" FontAttributes="Bold" />                  
                         <Label Text="{Binding TotalIncome, StringFormat='${0:N2}'}" TextColor="White" FontSize="20" FontAttributes="Bold" Margin="0,4,0,0" />
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1" Spacing="3">
@@ -62,13 +62,13 @@
             <VerticalStackLayout HorizontalOptions="Center" Spacing="16">
                 <Label Text="Monthly Budget Usage" TextColor="#6B7280" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
                 
-                <Label Text="{Binding BudgetUsageFraction, StringFormat='{0:P0} Used'}" TextColor="#34D399" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
-                <ProgressBar Progress="{Binding BudgetUsageFraction}" ProgressColor="#34D399" HeightRequest="12" Margin="0,10,0,0" />
+                <Label Text="{Binding BudgetUsageFraction, StringFormat='{0:P0} Used'}" TextColor="#FF05A44C" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                <ProgressBar Progress="{Binding BudgetUsageFraction}" ProgressColor="#FF05A44C" HeightRequest="12" Margin="0,10,0,0" />
                 
                 <Border BackgroundColor="#065F46" StrokeShape="RoundRectangle 16" Padding="12,6" StrokeThickness="0" HorizontalOptions="Center">
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
                         <Label Text="%" TextColor="#FBBF24" VerticalOptions="Center"/>
-                        <Label Text="Spending Percentage" Grid.Column="1" TextColor="#34D399" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                        <Label Text="Spending Percentage" Grid.Column="1" TextColor="White" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
                     </Grid>
                 </Border>
             </VerticalStackLayout>
@@ -79,7 +79,7 @@
             <controls:ActionCard Grid.Column="0" 
                          IconText="+" 
                          TitleText="Add Transaction" 
-                         TitleColor="#34D399"
+                         TitleColor="#FF05A44C"
                          CardStroke="#FF50CE26"
                          CardBackground="#1143F43A"
                          Command="{Binding AddTransactionCommand}" /> 
@@ -99,7 +99,7 @@
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="Recent" FontSize="20" FontAttributes="Bold" 
                         TextColor="White" VerticalOptions="Center"/>
-                    <Label Text="See all.." TextColor="#34D399" 
+                    <Label Text="See all.." TextColor="#FF05A44C" 
                         FontAttributes="Bold" Grid.Column="1" 
                         VerticalOptions="Center" FontSize="18" />
                 </Grid>
@@ -128,7 +128,7 @@
                                         TextColor="#EF4444">
                                         <Label.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
-                                                <Setter Property="TextColor" Value="#34D399" />
+                                                <Setter Property="TextColor" Value="#FF05A44C" />
                                             </DataTrigger>
                                         </Label.Triggers>
                                     </Label>
