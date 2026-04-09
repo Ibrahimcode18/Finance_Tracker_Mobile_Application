@@ -1,11 +1,12 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FinanceTrackerApp.Interfaces;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class RegisterPageViewModel : ObservableObject
+public partial class RegisterPageViewModel : BaseViewModel
 {
-    private readonly Supabase.Client _supabase;
+    private readonly IAuthService _authService;
 
     [ObservableProperty]
     public partial string FirstName {get; set;}
@@ -22,9 +23,9 @@ public partial class RegisterPageViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsLoading {get; set;}
 
-    public RegisterPageViewModel(Supabase.Client supabase)
+    public RegisterPageViewModel(IAuthService authService)
     {
-        _supabase = supabase;
+        _authService = authService;
     }
 
     [RelayCommand]
@@ -41,19 +42,8 @@ public partial class RegisterPageViewModel : ObservableObject
 
         try
         {
-            var signUpOptions = new Supabase.Gotrue.SignUpOptions
-            {
-                Data = new Dictionary<string, object>
-                {
-                    { "first_name", this.FirstName },
-                    { "last_name", this.LastName }
-                }
-            };
-            var session = await _supabase.Auth.SignUp(Email, Password, signUpOptions);
-            if (session?.User != null)
-            {   
-                await Shell.Current.GoToAsync("//HomePage");
-            }
+            await _authService.SignUpAsync(FirstName, LastName, Email, Password);
+            await Shell.Current.GoToAsync("//HomePage");
         } 
         catch (Exception ex)
         {

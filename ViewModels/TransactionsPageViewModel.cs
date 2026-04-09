@@ -5,7 +5,7 @@ using FinanceTrackerApp.Models;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class TransactionsPageViewModel : ObservableObject
+public partial class TransactionsPageViewModel : BaseViewModel
 {
     private readonly List<Transaction> _allTransactions = new();
 

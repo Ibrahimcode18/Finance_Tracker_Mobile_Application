@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class AddBudgetPageViewModel : ObservableObject
+public partial class AddBudgetPageViewModel : BaseViewModel
 {
     [ObservableProperty] 
     public partial ObservableCollection<string> Categories { get; set; } = new();

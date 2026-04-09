@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class BudgetViewDisplay : ObservableObject
+public partial class BudgetViewDisplay : BaseViewModel
 {
     [ObservableProperty] 
     public partial string Category { get; set; }

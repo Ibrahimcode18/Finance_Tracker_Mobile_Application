@@ -1,12 +1,13 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FinanceTrackerApp.Interfaces;
 using System.Collections.ObjectModel;
 
 namespace FinanceTrackerApp.ViewModels;
 
-public partial class ProfilePageViewModel : ObservableObject
+public partial class ProfilePageViewModel : BaseViewModel
 {
-    private readonly Supabase.Client _supabase;
+    private readonly IAuthService _authService;
     [ObservableProperty]
     public partial string Initials {get; set;} = "??";
     [ObservableProperty]
@@ -36,9 +37,9 @@ public partial class ProfilePageViewModel : ObservableObject
         }
     }
 
-    public ProfilePageViewModel(Supabase.Client supabase)
+    public ProfilePageViewModel(IAuthService authService)
     {
-        _supabase = supabase;
+        _authService = authService;
         Currencies.Add("USD");
         Currencies.Add("GBP");
         Currencies.Add("NGN");
@@ -50,38 +51,16 @@ public partial class ProfilePageViewModel : ObservableObject
     [RelayCommand]
     private void LoadUserData()
     {
-        try
-        {
-            var currentUser = _supabase.Auth.CurrentUser;
-            if (currentUser == null) return;
-
-            Email = currentUser.Email;
-            string FirstName = "Unknown";
-            string LastName = "User";
-
-            if (currentUser.UserMetadata != null)
-            {
-                if (currentUser.UserMetadata.TryGetValue("first_name", out var rawFirstName))
-                    FirstName = rawFirstName.ToString();
-                    
-                if (currentUser.UserMetadata.TryGetValue("last_name", out var rawLastName))
-                    LastName = rawLastName.ToString();
-            }
-
-            Fullname = $"{FirstName} {LastName}";
-            Initials = $"{FirstName?[0]}{LastName?[0]}".ToUpper();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error loading user: {ex.Message}");
-        }
+        Email = _authService.GetUserEmail();
+        Fullname = _authService.GetUserFullName();
+        Initials = _authService.GetUserInitials();
     }
 
     [RelayCommand]
     private async Task SignOut()
     {
         await Shell.Current.DisplayAlertAsync("Sign Out", "Do you want to leave?", "OK");
-        await _supabase.Auth.SignOut();
+        await _authService.SignOutAsync();
         await Shell.Current.GoToAsync("//Login");
     }
 }
