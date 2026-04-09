@@ -1,11 +1,12 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FinanceTrackerApp.Interfaces;
 
 namespace FinanceTrackerApp.ViewModels;
 
 public partial class LoginPageViewModel : BaseViewModel
 {
-    private readonly Supabase.Client _supabase;
+    private readonly IAuthService _authService;
     [ObservableProperty]
     public partial string Email { get; set; }
 
@@ -14,9 +15,9 @@ public partial class LoginPageViewModel : BaseViewModel
     [ObservableProperty]
     public partial bool IsLoading { get; set; }
 
-    public LoginPageViewModel(Supabase.Client supabase)
+    public LoginPageViewModel(IAuthService authService)
     {
-        _supabase = supabase;
+        _authService = authService;
     }
 
     [RelayCommand]
@@ -31,11 +32,8 @@ public partial class LoginPageViewModel : BaseViewModel
 
         try
         {
-            var response = await _supabase.Auth.SignIn(Email, Password);
-            if (response.User != null)
-            {
-                await Shell.Current.GoToAsync("//HomePage");
-            }
+            await _authService.SignInAsync(Email, Password);
+            await Shell.Current.GoToAsync("//HomePage");
         }
         catch (Exception ex) // AI was used to implement this catch block.
         {
