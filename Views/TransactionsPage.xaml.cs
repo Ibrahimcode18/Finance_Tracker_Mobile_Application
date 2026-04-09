@@ -10,4 +10,11 @@ public partial class TransactionsPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        var viewModel = (TransactionsPageViewModel)BindingContext;
+        viewModel.LoadTransactionsCommand.Execute(null);
+    }
 }
