@@ -49,6 +49,8 @@ public static class MauiProgram
 		builder.Services.AddTransient<ViewModels.AddTransactionPageViewModel>();
 		builder.Services.AddTransient<Views.AddBudgetPage>();
 		builder.Services.AddTransient<ViewModels.AddBudgetPageViewModel>();
+		builder.Services.AddTransient<Views.EditTransactionPage>();
+		builder.Services.AddTransient<ViewModels.EditTransactionPageViewModel>();
 
 		builder.Services.AddSingleton<Interfaces.IDatabaseService, Services.DatabaseService>();
 		builder.Services.AddSingleton<Interfaces.IAuthService, Services.AuthService>();
