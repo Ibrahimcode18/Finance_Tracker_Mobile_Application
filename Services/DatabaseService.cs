@@ -25,10 +25,10 @@ public class DatabaseService : IDatabaseService
         return response.Models.FirstOrDefault();
     }
 
-    // public async Task UpdateTransactionAsync(TransactionModel transaction)
-    // {
-    //     await _supabaseClient.From<TransactionModel>().Where(x => x.Id == transaction.Id).Update(transaction);
-    // }
+    public async Task UpdateTransactionAsync(TransactionModel transaction)
+    {
+        await _supabaseClient.From<TransactionModel>().Update(transaction);
+    }
 
     public async Task DeleteTransactionAsync(TransactionModel transaction)
     {
