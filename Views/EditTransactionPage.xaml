@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinanceTrackerApp.Views.EditTransactionPage"
+             xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
+             x:DataType="viewmodels:EditTransactionPageViewModel"
+             Title="Edit Transaction"
+             BackgroundColor="#0F172A">
+
+    <VerticalStackLayout Padding="20" Spacing="35" Margin="0,40,0,0">
+
+        <VerticalStackLayout Spacing="8">
+            <Label Text="Amount" TextColor="#94A3B8" 
+                FontSize="20" FontAttributes="Bold" />
+            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
+                StrokeThickness="0" Padding="12,4">
+                <Entry Text="{Binding Amount}" 
+                    Keyboard="Numeric" 
+                    TextColor="White" 
+                    BackgroundColor="Transparent"
+                    FontSize="20" 
+                    FontAttributes="Bold"/>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Text="Description" TextColor="#94A3B8" 
+                FontSize="20" FontAttributes="Bold" />
+            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
+                StrokeThickness="0" Padding="12,4">
+                <Entry Text="{Binding Description}" 
+                    TextColor="White" 
+                    BackgroundColor="Transparent"
+                    FontSize="18"
+                    FontAttributes="Bold"/>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Text="Category" TextColor="#94A3B8"
+                FontSize="20" FontAttributes="Bold" />
+            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
+                StrokeThickness="0" Padding="12,4">
+                <Picker ItemsSource="{Binding Categories}" 
+                    SelectedItem="{Binding SelectedCategory}" 
+                    TextColor="White" TitleColor="#6B7280" 
+                    BackgroundColor="Transparent" 
+                    Title="Select Category"
+                    FontSize="18" 
+                    FontAttributes="Bold"/>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Text="Date" TextColor="#94A3B8"
+                FontSize="20" FontAttributes="Bold"/>
+            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
+                StrokeThickness="0" Padding="12,4">
+                <DatePicker Date="{Binding TransactionDate}" 
+                    TextColor="White" 
+                    BackgroundColor="Transparent"
+                    FontSize="18" FontAttributes="Bold"/>
+            </Border>
+        </VerticalStackLayout>
+
+        <Button Text="Update Transaction" 
+                Command="{Binding UpdateTransactionCommand}" 
+                BackgroundColor="#FF05A44C" 
+                TextColor="White" 
+                FontAttributes="Bold"
+                FontSize="20" 
+                CornerRadius="12" 
+                HeightRequest="56" 
+                Margin="0,20,0,0"/>
+                
+    </VerticalStackLayout>
+</ContentPage>
