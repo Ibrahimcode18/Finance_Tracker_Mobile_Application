@@ -56,15 +56,20 @@ public partial class TransactionsPageViewModel : BaseViewModel
     }
 
     [RelayCommand]
-    private async Task EditTransaction(TransactionModel tran)
+    private async Task GoToEditTransaction(TransactionModel tran)
     {
-        await Shell.Current.DisplayAlertAsync("Edit", $"Edit clicked for {tran.Description}", "OK");
+        var navigationParameter = new Dictionary<string, object>
+        {
+            { "Transaction", tran }
+        };
+
+        await Shell.Current.GoToAsync("EditTransactionPage", navigationParameter);
     }
 
     [RelayCommand]
     private async Task DeleteTransaction(TransactionModel tran)
     {
-        bool confirm = await Shell.Current.DisplayAlertAsync("Delete", $"Delete {tran.Description}?", "Yes", "No");
+        bool confirm = await Shell.Current.DisplayAlertAsync("Delete", $"Do you want to delete {tran.Description}?", "Yes", "No");
         if (!confirm) return;
 
         try
