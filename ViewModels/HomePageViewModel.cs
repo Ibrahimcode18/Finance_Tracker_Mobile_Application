@@ -2,12 +2,13 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FinanceTrackerApp.Models;
+using FinanceTrackerApp.Interfaces;
 
 namespace FinanceTrackerApp.ViewModels;
 
 public partial class HomePageViewModel : BaseViewModel
 {
-    private readonly Supabase.Client _supabase;
+    private readonly IAuthService _authService;
     [ObservableProperty]
     public partial string Fullname { get; set; }
 
@@ -29,9 +30,9 @@ public partial class HomePageViewModel : BaseViewModel
     [ObservableProperty]
     public partial ObservableCollection<Transaction> RecentTransactions { get; set; }
 
-    public HomePageViewModel(Supabase.Client supabase)
+    public HomePageViewModel(IAuthService authService)
     {
-        _supabase = supabase;
+        _authService = authService;
         TotalBalance = 8420.50m;
         TotalIncome = 3200.00m;
         TotalExpenses = 779.50m;
@@ -48,30 +49,8 @@ public partial class HomePageViewModel : BaseViewModel
     
     private void LoadUserData()
     {
-        try
-        {
-            var currentUser = _supabase.Auth.CurrentUser;
-            if (currentUser == null) return;
-
-            string FirstName = "Unknown";
-            string LastName = "User";
-
-            if (currentUser.UserMetadata != null)
-            {
-                if (currentUser.UserMetadata.TryGetValue("first_name", out var rawFirstName))
-                    FirstName = rawFirstName.ToString();
-                    
-                if (currentUser.UserMetadata.TryGetValue("last_name", out var rawLastName))
-                    LastName = rawLastName.ToString();
-            }
-
-            Fullname = $"{FirstName} {LastName}";
-            UserInitials = $"{FirstName?[0]}{LastName?[0]}".ToUpper();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error loading user: {ex.Message}");
-        }
+        Fullname = _authService.GetUserFullName();
+        UserInitials = _authService.GetUserInitials();
     }
 
     [RelayCommand]
