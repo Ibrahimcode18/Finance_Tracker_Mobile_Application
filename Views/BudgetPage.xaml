@@ -10,7 +10,7 @@
     <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20"> 
         <Grid Grid.Row="0" Margin="0,0,0,20">
             <Border HorizontalOptions="End" BackgroundColor="#064E3B" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,6">
-                <Label Text="{Binding CurrentMonthText}" TextColor="#34D399" FontAttributes="Bold" FontSize="12"/>
+                <Label Text="{Binding CurrentMonthText}" TextColor="#FF05A44C" FontAttributes="Bold" FontSize="12"/>
             </Border>
         </Grid>
         
@@ -24,7 +24,7 @@
                     
                     <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
                         <Label Text="Total Budget" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold" HorizontalOptions="End"/>
-                        <Label Text="{Binding TotalBudget, StringFormat='${0:F2}'}" TextColor="#34D399" FontSize="24" FontAttributes="Bold" HorizontalOptions="End"/>
+                        <Label Text="{Binding TotalBudget, StringFormat='${0:F2}'}" TextColor="#FF05A44C" FontSize="24" FontAttributes="Bold" HorizontalOptions="End"/>
                     </VerticalStackLayout>
                 </Grid>
 
@@ -76,7 +76,7 @@
         </CollectionView>
         <Button Grid.Row="3" Text="+ Add Budget Category" 
             Command="{Binding AddBudgetCategoryCommand}" 
-            BackgroundColor="#34D399" TextColor="#064E3B" 
+            BackgroundColor="#FF05A44C" TextColor="#064E3B" 
             FontAttributes="Bold" FontSize="16" CornerRadius="16" 
             HeightRequest="56" Margin="0,10,0,0"/>
     </Grid>

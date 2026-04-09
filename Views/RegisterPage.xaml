@@ -49,12 +49,12 @@
             </Border>
 
             <Button Text="Create Account" Command="{Binding RegisterCommand}" 
-                BackgroundColor="#34D399" TextColor="White" 
+                BackgroundColor="#FF05A44C" TextColor="White" 
                 FontAttributes="Bold" FontSize="20" 
                 CornerRadius="12" HeightRequest="56"/>
 
             <ActivityIndicator IsRunning="{Binding IsLoading}" 
-                IsVisible="{Binding IsLoading}" Color="#34D399" 
+                IsVisible="{Binding IsLoading}" Color="#FF05A44C" 
                 HorizontalOptions="Center"/>
 
             <Button Text="Already have an account? Sign in" 

@@ -41,7 +41,7 @@
                     <Label Grid.Column="0" Text="Dark Mode" 
                         TextColor="White" FontSize="16" 
                         FontAttributes="Bold" VerticalOptions="Center"/>
-                    <Switch Grid.Column="1" IsToggled="{Binding IsDarkMode}" OnColor="#34D399" ThumbColor="White"/>
+                    <Switch Grid.Column="1" IsToggled="{Binding IsDarkMode}" OnColor="#FF05A44C" ThumbColor="White"/>
                 </Grid>
             </Border>
 
@@ -51,7 +51,7 @@
                         TextColor="White" FontSize="16" FontAttributes="Bold" 
                         VerticalOptions="Center"/>
                     <Switch Grid.Column="1" IsToggled="{Binding IsNotifications}" 
-                        OnColor="#34D399" ThumbColor="White"/>
+                        OnColor="#FF05A44C" ThumbColor="White"/>
                 </Grid>
             </Border>
 

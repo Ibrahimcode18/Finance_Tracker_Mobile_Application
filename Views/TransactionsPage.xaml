@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="FinanceTrackerApp.Views.TransactionsPage"
              xmlns:models="clr-namespace:FinanceTrackerApp.Models"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
@@ -24,7 +25,7 @@
                 CommandParameter="All" Style="{StaticResource FilterButtonStyle}">
                 <Button.Triggers>
                     <DataTrigger TargetType="Button" Binding="{Binding CurrentType}" Value="All">
-                        <Setter Property="BackgroundColor" Value="#34D399" />
+                        <Setter Property="BackgroundColor" Value="#FF05A44C" />
                         <Setter Property="TextColor" Value="White" />
                     </DataTrigger>
                 </Button.Triggers>
@@ -33,7 +34,7 @@
                 CommandParameter="Income" Style="{StaticResource FilterButtonStyle}">
                 <Button.Triggers>
                     <DataTrigger TargetType="Button" Binding="{Binding CurrentType}" Value="Income">
-                        <Setter Property="BackgroundColor" Value="#34D399" />
+                        <Setter Property="BackgroundColor" Value="#FF05A44C" />
                         <Setter Property="TextColor" Value="White" />
                     </DataTrigger>
                 </Button.Triggers>
@@ -49,11 +50,12 @@
             </Button>
             <Button Grid.Column="3" Text="+" 
                 Command="{Binding GoToAddTransactionCommand}" BackgroundColor="#1E293B" 
-                TextColor="#34D399" FontAttributes="Bold" FontSize="20" 
+                TextColor="#FF05A44C" FontAttributes="Bold" FontSize="20" 
                 WidthRequest="40" HeightRequest="40" CornerRadius="8" Padding="0"/>
         </Grid>
 
-        <Border Grid.Row="1" BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4" Margin="0,0,0,16">
+        <Border Grid.Row="1" BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
+            StrokeThickness="0" Padding="12,4" Margin="0,0,0,16">
             <Picker ItemsSource="{Binding FilterCategories}" 
                 SelectedItem="{Binding SelectedCategory}" TextColor="White" 
                 TitleColor="#6B7280" BackgroundColor="Transparent" Title="Sort by Category"/>
@@ -61,14 +63,15 @@
 
         <CollectionView Grid.Row="2" ItemsSource="{Binding DisplayedTransactions}">
             <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:Transaction">
+                <DataTemplate x:DataType="models:TransactionModel">
                     <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 16" 
                         StrokeThickness="0" Padding="16" Margin="0,0,0,12">
                         <Grid ColumnDefinitions="*, Auto">
                             <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
-                                <Label Text="{Binding Title}" TextColor="White" 
+                                <Label Text="{Binding Description}" TextColor="White" 
                                     FontSize="16" FontAttributes="Bold" />
-                                <Label Text="{Binding TimestampText}" TextColor="#94A3B8" FontSize="12" />
+                                <Label Text="{Binding Date, StringFormat='{0:MMM dd, yyyy}'}" 
+                                    TextColor="#94A3B8" FontSize="12" />
 
                                 <Border StrokeShape="RoundRectangle 8" StrokeThickness="0" 
                                     Padding="8,4" HorizontalOptions="Start" Margin="0,4,0,0">
@@ -76,7 +79,8 @@
                                         <Style TargetType="Border">
                                             <Setter Property="BackgroundColor" Value="#3F1414" />
                                             <Style.Triggers>
-                                                <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
+                                                <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" 
+                                                    Value="True">
                                                     <Setter Property="BackgroundColor" Value="#064E3B" />
                                                 </DataTrigger>
                                             </Style.Triggers>
@@ -87,7 +91,8 @@
                                             <Style TargetType="Label">
                                                 <Setter Property="TextColor" Value="#FCA5A5" />
                                                 <Style.Triggers>
-                                                    <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" 
+                                                        Value="True">
                                                         <Setter Property="TextColor" Value="#FF32DC9E" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
@@ -97,15 +102,17 @@
                                 </Border>
                             </VerticalStackLayout>
 
-                            <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center" HorizontalOptions="End">
+                            <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center" 
+                                HorizontalOptions="End">
                                 <Label Text="{Binding Amount, StringFormat='${0:F2}'}" FontSize="20" 
                                     FontAttributes="Bold" HorizontalOptions="End">
                                     <Label.Style>
                                         <Style TargetType="Label">
                                             <Setter Property="TextColor" Value="#EF4444" />
                                             <Style.Triggers>
-                                                <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
-                                                    <Setter Property="TextColor" Value="#34D399" />
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" 
+                                                    Value="True">
+                                                    <Setter Property="TextColor" Value="#FF05A44C" />
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -113,7 +120,7 @@
                                 </Label>
                                 <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
                                     <Button Text="Edit" 
-                                        Command="{Binding BindingContext.EditTransactionCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
+                                        Command="{Binding BindingContext.GoToEditTransactionCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
                                         CommandParameter="{Binding .}" BackgroundColor="#2563EB" FontAttributes="Bold" 
                                         TextColor="White" FontSize="15" Padding="0" HeightRequest="24" MinimumHeightRequest="0"/>
                                     <Button Text="Delete" Command="{Binding BindingContext.DeleteTransactionCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
