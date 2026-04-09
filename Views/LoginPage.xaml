@@ -38,12 +38,12 @@
             </Border>
 
             <Button Text="Sign In" Command="{Binding LoginCommand}" 
-                BackgroundColor="#34D399" TextColor="white" 
+                BackgroundColor="#FF05A44C" TextColor="white" 
                 FontAttributes="Bold" FontSize="20" 
                 CornerRadius="12" HeightRequest="56"/>
 
             <ActivityIndicator IsRunning="{Binding IsLoading}" 
-                IsVisible="{Binding IsLoading}" Color="#34D399" 
+                IsVisible="{Binding IsLoading}" Color="#FF05A44C" 
                 HorizontalOptions="Center"/>
 
             <Button Text="Don't have an account? Sign up" 

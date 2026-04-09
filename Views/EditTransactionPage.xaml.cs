@@ -1,11 +1,10 @@
-using System;
 using FinanceTrackerApp.ViewModels;
 
 namespace FinanceTrackerApp.Views;
 
-public partial class TransactionsPage : ContentPage
+public partial class EditTransactionPage : ContentPage
 {
-    public TransactionsPage(TransactionsPageViewModel viewModel)
+    public EditTransactionPage(EditTransactionPageViewModel viewModel)
     {
         InitializeComponent();
         BindingContext = viewModel;
