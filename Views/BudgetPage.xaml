@@ -14,7 +14,9 @@
             </Border>
         </Grid>
         
-        <Border Grid.Row="1" BackgroundColor="#782D856C" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="20" Margin="0,0,0,20">
+        <Border Grid.Row="1" BackgroundColor="#782D856C" 
+            StrokeThickness="0" StrokeShape="RoundRectangle 10" 
+            Padding="20" Margin="0,0,0,20">
             <VerticalStackLayout Spacing="12">
                 <Grid ColumnDefinitions="*, Auto">
                     <VerticalStackLayout Grid.Column="0">
@@ -36,38 +38,40 @@
         <CollectionView Grid.Row="2" ItemsSource="{Binding Budgets}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="viewmodels:BudgetViewDisplay">
-                    <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" Margin="0,0,0,12">
+                    <Border BackgroundColor="#1E293B" StrokeThickness="0" 
+                        StrokeShape="RoundRectangle 16" Padding="16" Margin="0,0,0,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Command="{Binding BindingContext.EditBudgetLimitCommand, 
+                                Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="12">
                             
                             <Grid ColumnDefinitions="*, Auto">
-                                
                                 <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                                    <Label Text="{Binding Category}" TextColor="White" FontSize="16" FontAttributes="Bold"/>
-                                    <Label Text="{Binding SpendText}" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold"/>
+                                    <Label Text="{Binding Category}" TextColor="White" 
+                                        FontSize="16" FontAttributes="Bold"/>
+                                    <Label Text="{Binding SpendText}" TextColor="#94A3B8" 
+                                        FontSize="12" FontAttributes="Bold"/>
                                 </VerticalStackLayout>
 
-                                <Grid Grid.Column="1" VerticalOptions="Center">
-                                    <Border BackgroundColor="#2D3748" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="8,4">
-                                        <Border.Triggers>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsOverBudget}" Value="True">
-                                                <Setter Property="IsVisible" Value="False" />
-                                            </DataTrigger>
-                                        </Border.Triggers>
-                                        <Label Text="{Binding PercentageText}" TextColor="{Binding ProgressColor}" FontSize="12" FontAttributes="Bold"/>
-                                    </Border>
-
-                                    <Border BackgroundColor="#B53F1414" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="8,4" IsVisible="False">
-                                        <Border.Triggers>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsOverBudget}" Value="True">
-                                                <Setter Property="IsVisible" Value="True" />
-                                            </DataTrigger>
-                                        </Border.Triggers>
-                                        <Label Text="Over budget" TextColor="#EF4444" FontSize="12" FontAttributes="Bold"/>
-                                    </Border>
-                                </Grid>
+                                <Border Grid.Column="1" VerticalOptions="Center" 
+                                    BackgroundColor="{Binding StatusBgColor}" 
+                                    StrokeThickness="0" 
+                                    StrokeShape="RoundRectangle 12" 
+                                    Padding="8,4">
+                                    <Label Text="{Binding StatusText}" 
+                                        TextColor="{Binding StatusTextColor}" 
+                                        FontSize="12" 
+                                        FontAttributes="Bold"/>
+                                </Border>
                             </Grid>
-
-                            <ProgressBar Progress="{Binding FractionSpent}" ProgressColor="{Binding ProgressColor}" BackgroundColor="#0F172A" HeightRequest="6"/>
+        
+                            <ProgressBar Progress="{Binding FractionSpent}" 
+                                ProgressColor="{Binding ProgressColor}" 
+                                BackgroundColor="#0F172A" 
+                                HeightRequest="6"/>
                             
                         </VerticalStackLayout>
                     </Border>
