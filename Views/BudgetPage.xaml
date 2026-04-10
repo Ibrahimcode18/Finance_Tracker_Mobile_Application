@@ -7,7 +7,7 @@
              x:DataType="viewmodels:BudgetPageViewModel"
              Title="Budgets"
              BackgroundColor="#FF1C1C1C">
-    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20"> 
+    <Grid RowDefinitions="Auto, Auto, *" Padding="20"> 
         <Grid Grid.Row="0" Margin="0,0,0,20">
             <Border HorizontalOptions="End" BackgroundColor="#064E3B" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,6">
                 <Label Text="{Binding CurrentMonthText}" TextColor="#FF05A44C" FontAttributes="Bold" FontSize="12"/>
@@ -74,10 +74,5 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Button Grid.Row="3" Text="+ Add Budget Category" 
-            Command="{Binding AddBudgetCategoryCommand}" 
-            BackgroundColor="#FF05A44C" TextColor="#064E3B" 
-            FontAttributes="Bold" FontSize="16" CornerRadius="16" 
-            HeightRequest="56" Margin="0,10,0,0"/>
     </Grid>
 </ContentPage>
