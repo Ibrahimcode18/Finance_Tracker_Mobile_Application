@@ -56,12 +56,12 @@ public partial class HomePageViewModel : BaseViewModel
     [RelayCommand]
     private async Task AddTransaction()
     {
-        await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage));
+        await Shell.Current.GoToAsync("AddTransactionPage");
     }
     
     [RelayCommand]
-    private async Task AddBudget()
+    private async Task ViewBudgets()
     {
-        await Shell.Current.GoToAsync(nameof(Views.AddBudgetPage));
+        await Shell.Current.GoToAsync("//BudgetPage");
     }
 }
