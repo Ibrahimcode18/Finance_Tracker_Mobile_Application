@@ -5,18 +5,24 @@
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              x:DataType="viewmodels:EditTransactionPageViewModel"
              Title="Edit Transaction"
-             BackgroundColor="#0F172A">
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightPageBackground}, 
+             Dark={StaticResource DarkPageBackground}}">
 
     <VerticalStackLayout Padding="20" Spacing="35" Margin="0,40,0,0">
 
         <VerticalStackLayout Spacing="8">
-            <Label Text="Amount" TextColor="#94A3B8" 
+            <Label Text="Amount" TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                Dark={StaticResource DarkSecondaryText}}" 
                 FontSize="20" FontAttributes="Bold" />
-            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
-                StrokeThickness="0" Padding="12,4">
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}"
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}"  
+                StrokeShape="RoundRectangle 10" Padding="12,4">
                 <Entry Text="{Binding Amount}" 
                     Keyboard="Numeric" 
-                    TextColor="White" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                    Dark={StaticResource DarkPrimaryText}}" 
                     BackgroundColor="Transparent"
                     FontSize="20" 
                     FontAttributes="Bold"/>
@@ -24,12 +30,18 @@
         </VerticalStackLayout>
 
         <VerticalStackLayout Spacing="8">
-            <Label Text="Description" TextColor="#94A3B8" 
+            <Label Text="Description" 
+                TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                Dark={StaticResource DarkSecondaryText}}" 
                 FontSize="20" FontAttributes="Bold" />
-            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
-                StrokeThickness="0" Padding="12,4">
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}"
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}"  
+                StrokeShape="RoundRectangle 10" Padding="12,4">
                 <Entry Text="{Binding Description}" 
-                    TextColor="White" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                    Dark={StaticResource DarkPrimaryText}}" 
                     BackgroundColor="Transparent"
                     FontSize="18"
                     FontAttributes="Bold"/>
@@ -37,13 +49,19 @@
         </VerticalStackLayout>
 
         <VerticalStackLayout Spacing="8">
-            <Label Text="Category" TextColor="#94A3B8"
+            <Label Text="Category" 
+                TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                Dark={StaticResource DarkSecondaryText}}"
                 FontSize="20" FontAttributes="Bold" />
-            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
-                StrokeThickness="0" Padding="12,4">
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}"
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}"  
+                StrokeShape="RoundRectangle 10" Padding="12,4">
                 <Picker ItemsSource="{Binding Categories}" 
                     SelectedItem="{Binding SelectedCategory}" 
-                    TextColor="White" TitleColor="#6B7280" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                    Dark={StaticResource DarkPrimaryText}}" TitleColor="#6B7280" 
                     BackgroundColor="Transparent" 
                     Title="Select Category"
                     FontSize="18" 
@@ -52,12 +70,17 @@
         </VerticalStackLayout>
 
         <VerticalStackLayout Spacing="8">
-            <Label Text="Date" TextColor="#94A3B8"
+            <Label Text="Date" TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                Dark={StaticResource DarkSecondaryText}}"
                 FontSize="20" FontAttributes="Bold"/>
-            <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" 
-                StrokeThickness="0" Padding="12,4">
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}"
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}"  
+                StrokeShape="RoundRectangle 10" Padding="12,4">
                 <DatePicker Date="{Binding TransactionDate}" 
-                    TextColor="White" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                    Dark={StaticResource DarkPrimaryText}}" 
                     BackgroundColor="Transparent"
                     FontSize="18" FontAttributes="Bold"/>
             </Border>

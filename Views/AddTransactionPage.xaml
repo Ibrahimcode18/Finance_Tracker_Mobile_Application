@@ -5,53 +5,76 @@
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              x:DataType="viewmodels:AddTransactionPageViewModel"
              Title="Add Transaction"
-             BackgroundColor="#0F172A">
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightPageBackground}, 
+             Dark={StaticResource DarkPageBackground}}">
              
     <VerticalStackLayout Padding="20" Spacing="24">
-        <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="4">
+        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+            Dark={StaticResource DarkCardBackground}}" 
+            StrokeShape="RoundRectangle 12" 
+            StrokeThickness="{AppThemeBinding Light=1, Dark=0}" 
+            Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}" 
+            Padding="4">
             <Grid ColumnDefinitions="*,*">
                 
-                <Border Grid.Column="0" StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                <Border Grid.Column="0" BackgroundColor="Transparent" 
+                    StrokeShape="RoundRectangle 10" StrokeThickness="0">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding SetAsExpenseCommand}" />
                     </Border.GestureRecognizers>
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
                             <Setter Property="BackgroundColor" Value="#FF4D6D" /> </DataTrigger>
-                        <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
-                            <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
                     </Border.Triggers>
                     <Label Text="Expense" 
-                        TextColor="White"
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}"
                         FontSize="18" 
                         FontAttributes="Bold" HorizontalOptions="Center" 
-                        VerticalOptions="Center" Padding="0,12"/>
+                        VerticalOptions="Center" Padding="0,12">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="False">
+                                <Setter Property="TextColor" Value="White" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
                 </Border>
 
-                <Border Grid.Column="1" StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                <Border Grid.Column="1" BackgroundColor="Transparent" 
+                    StrokeShape="RoundRectangle 10" StrokeThickness="0">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding SetAsIncomeCommand}" />
                     </Border.GestureRecognizers>
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="True">
                             <Setter Property="BackgroundColor" Value="#FF05A44C" /> </DataTrigger>
-                        <DataTrigger TargetType="Border" Binding="{Binding IsIncome}" Value="False">
-                            <Setter Property="BackgroundColor" Value="Transparent" /> </DataTrigger>
                     </Border.Triggers>
                     <Label Text="Income" 
-                        TextColor="White"
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}"
                         FontSize="18" 
                         FontAttributes="Bold" 
-                        HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12"/>
+                        HorizontalOptions="Center" VerticalOptions="Center" Padding="0,12">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
+                                <Setter Property="TextColor" Value="White" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
                 </Border>
                 
             </Grid>
         </Border>
-
-        <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 16" StrokeThickness="0" Padding="20,30">
+         
+         <!-- AMOUNT -->
+        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+            Dark={StaticResource DarkCardBackground}}" 
+            StrokeShape="RoundRectangle 16" 
+            StrokeThickness="0" Padding="20,30">
             <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
                 <Label Text="Amount" 
-                    TextColor="#94A3B8"
+                    TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                    Dark={StaticResource DarkSecondaryText}}"
                     FontSize="16" 
                     FontAttributes="Bold" 
                     HorizontalOptions="Center" />
@@ -59,51 +82,72 @@
                     Keyboard="Numeric" 
                     FontSize="56" 
                     FontAttributes="Bold" 
-                    TextColor="White" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                    Dark={StaticResource DarkPrimaryText}}" 
                     HorizontalTextAlignment="Center" 
                     Placeholder="0.00" 
                     PlaceholderColor="#475569" 
                     BackgroundColor="Transparent"/>
-                <Label Text="USD · Tap to enter" TextColor="#6B7280" 
+                <Label Text="USD · Tap to enter" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                    Dark={StaticResource DarkSecondaryText}}" 
                     FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
             </VerticalStackLayout>
         </Border>
         
         <VerticalStackLayout Spacing="16">
+            <!-- Description -->
             <VerticalStackLayout Spacing="8">
-                <Label Text="Description" TextColor="#94A3B8" 
+                <Label Text="Description" TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                    Dark={StaticResource DarkSecondaryText}}" 
                     FontSize="16" FontAttributes="Bold" />
-                <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                    Dark={StaticResource DarkCardBackground}}" 
+                    StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
                     <Entry Text="{Binding Description}" Placeholder="What did you spend on?" 
-                        TextColor="White" PlaceholderColor="#6B7280" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}" 
+                        PlaceholderColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}" 
                         ClearButtonVisibility="WhileEditing"
                         FontSize="15"
                         FontAttributes="Bold" 
                         BackgroundColor="Transparent"/>
                 </Border>
             </VerticalStackLayout>
-
+             
+             <!-- Category -->
             <VerticalStackLayout Spacing="8">
-                <Label Text="Category" TextColor="#94A3B8"
+                <Label Text="Category" TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                    Dark={StaticResource DarkSecondaryText}}" 
                     FontSize="16" FontAttributes="Bold" />
-                <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                    Dark={StaticResource DarkCardBackground}}" 
+                    StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
                     <Picker ItemsSource="{Binding Categories}" 
                             SelectedItem="{Binding SelectedCategory}" 
-                            TextColor="White" 
-                            TitleColor="#6B7280" 
+                            TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                            Dark={StaticResource DarkPrimaryText}}" 
+                            TitleColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                            Dark={StaticResource DarkSecondaryText}}" 
                             BackgroundColor="Transparent" 
                             Title="Select Category"
                             FontSize="15" 
                             FontAttributes="Bold" />
                 </Border>
             </VerticalStackLayout>
-
+             
+             <!-- Date -->
             <VerticalStackLayout Spacing="8">
-                <Label Text="Date" TextColor="#94A3B8"
+                <Label Text="Date" TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                    Dark={StaticResource DarkSecondaryText}}" 
                     FontSize="16" FontAttributes="Bold"/>
-                <Border BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                    Dark={StaticResource DarkCardBackground}}" 
+                    StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,4">
                     <DatePicker Date="{Binding TransactionDate}" 
-                        TextColor="White"
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}" 
                         FontSize="15" 
                         FontAttributes="Bold" 
                         BackgroundColor="Transparent" />

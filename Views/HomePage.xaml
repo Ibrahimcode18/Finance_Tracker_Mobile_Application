@@ -8,137 +8,196 @@
              x:DataType="viewmodels:HomePageViewModel"
              xmlns:controls="clr-namespace:FinanceTrackerApp.Controls"
              Title="Home"
-             BackgroundColor="#FF1C1C1C">
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightPageBackground}, 
+             Dark={StaticResource DarkPageBackground}}">
     <ScrollView>
-    <Grid Padding="20" RowSpacing="15">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalOptions="Start">
-            <VerticalStackLayout>
-                <Label Text="Welcome" TextColor="White" FontSize="18" FontAttributes="Bold" />
-                <Label Text="{Binding Fullname}" TextColor="White" FontSize="20" FontAttributes="Bold" Margin="0,4,0,0"/>
-            </VerticalStackLayout>
+        <Grid Padding="20" RowSpacing="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalOptions="Start">
+                <VerticalStackLayout>
+                    <Label Text="Welcome" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}" 
+                        FontSize="18" 
+                        FontAttributes="Bold" />
+                    <Label Text="{Binding Fullname}" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}" 
+                        FontSize="20" 
+                        FontAttributes="Bold" 
+                        Margin="0,4,0,0"/>
+                </VerticalStackLayout>
+                
+                <Border Grid.Column="1"
+                    WidthRequest="54" 
+                    HeightRequest="54" 
+                    StrokeShape="RoundRectangle 24" 
+                    BackgroundColor="#22D3EE" 
+                    StrokeThickness="0" 
+                    VerticalOptions="Center">
+                    <Label Text="{Binding UserInitials}" 
+                        TextColor="White" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center" 
+                        FontAttributes="Bold" 
+                        FontSize="26"/>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1" BackgroundColor="#FF077759" 
+                StrokeShape="RoundRectangle 10" 
+                Padding="15" StrokeThickness="0">
+                <VerticalStackLayout Spacing="8" >
+                    <Label Text="Total Balance"
+                        FontFamily="OpenSansSemiBold"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="White" />
+
+                    <Label Text="{Binding TotalBalance, StringFormat='${0:N2}'}"
+                        FontFamily="OpenSansSemiBold"
+                        FontSize="42"
+                        FontAttributes="Bold"
+                        TextColor="#FF0BE307" />
+
+                    <Grid ColumnDefinitions="*, *" Margin="0, 10, 0, 0">    
+                        <VerticalStackLayout Grid.Column="0" Spacing="3">
+                            <Label Text="Income" 
+                                TextColor="White" 
+                                FontSize="20" 
+                                FontAttributes="Bold" />                  
+                            <Label Text="{Binding TotalIncome, StringFormat='${0:N2}'}" 
+                                TextColor="White" FontSize="22" 
+                                FontAttributes="Bold" Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label Text="Expenses" 
+                                TextColor="White" 
+                                FontSize="20" 
+                                FontAttributes="Bold" /> 
+                            <Label Text="{Binding TotalExpenses, StringFormat='${0:N2}'}" 
+                                TextColor="White" FontSize="22" 
+                                FontAttributes="Bold" Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2" 
+                BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeShape="RoundRectangle 24" Padding="24" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}" 
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="16">
+                    <Label Text="Monthly Budget Usage" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}" 
+                        FontSize="20" 
+                        FontAttributes="Bold" 
+                        HorizontalOptions="Center" />
+                    
+                    <Label Text="{Binding BudgetUsageFraction, StringFormat='{0:P0} Used'}" 
+                        TextColor="#FF05A44C" 
+                        FontSize="24" 
+                        FontAttributes="Bold" 
+                        HorizontalOptions="Center" />
+                    <ProgressBar Progress="{Binding BudgetUsageFraction}" 
+                        ProgressColor="#FF05A44C" 
+                        HeightRequest="6" 
+                        Margin="0,10,0,0" />
+                    
+                    <Border BackgroundColor="#FF077759" 
+                        StrokeShape="RoundRectangle 16" 
+                        Padding="12,6" 
+                        StrokeThickness="0" 
+                        HorizontalOptions="Center">
+                        <Label Text="% Spending Percentage" 
+                            Grid.Column="1" 
+                            TextColor="White" 
+                            FontSize="16" 
+                            FontAttributes="Bold" 
+                            VerticalOptions="Center"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
             
-            <Border Grid.Column="1" WidthRequest="48" HeightRequest="48" StrokeShape="RoundRectangle 24" BackgroundColor="#22D3EE" StrokeThickness="0" VerticalOptions="Center">
-                <Label Text="{Binding UserInitials}" TextColor="#0F172A" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold" FontSize="16"/>
+            <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="16">
+            
+                <controls:ActionCard Grid.Column="0" 
+                            IconText="+" 
+                            TitleText="Add Transaction" 
+                            TitleColor="{AppThemeBinding Light=White, Dark={StaticResource TranTextColorDark}}"
+                            CardStroke="#FF50CE26"
+                            CardBackground="{AppThemeBinding Light={StaticResource TranCardLightBackground}, 
+                            Dark={StaticResource TranCardDarkBackground}}"
+                            Command="{Binding AddTransactionCommand}" /> 
+                <controls:ActionCard Grid.Column="1" 
+                            IconText="OO" 
+                            TitleText="View Budgets" 
+                            TitleColor="{AppThemeBinding Light=White, Dark={StaticResource TranTextColorDark}}"
+                            CardStroke="#FF1C60BF"
+                            CardBackground="{AppThemeBinding Light={StaticResource BudCardLightBackground}, 
+                            Dark={StaticResource BudCardDarkBackground}}"
+                            Command="{Binding ViewBudgetsCommand}" /> 
+            </Grid>
+            
+            <Border Grid.Row="4" Margin="0,5,0,0" 
+                BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeShape="RoundRectangle 15" Padding="15" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}" 
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}">
+                <VerticalStackLayout Spacing="20">                
+                    <Label Text="Recent Transactions" 
+                        FontSize="20" FontAttributes="Bold" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}" VerticalOptions="Center"/>
+                    
+                    <CollectionView ItemsSource="{Binding RecentTransactions}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:TransactionModel">
+                                <VerticalStackLayout BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, Dark={StaticResource DarkCardBackground}}" Padding="10,0" Margin="0,0,0,16">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                
+                                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Start">
+                                            <Label Text="{Binding Description}" 
+                                                FontAttributes="Bold" 
+                                                TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                                                Dark={StaticResource DarkPrimaryText}}" FontSize="18" />
+                                            <Label Text="{Binding Date, StringFormat='{0:MMM d, yyyy}'}"
+                                                FontSize="16" TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                                                Dark={StaticResource DarkSecondaryText}}" 
+                                                Margin="0,2,0,0" />
+                                        </VerticalStackLayout>
+
+                                        <Label Grid.Column="2" 
+                                            Text="{Binding Amount, StringFormat='${0:N2}'}" 
+                                            FontAttributes="Bold" 
+                                            FontSize="18" 
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="End"
+                                            TextColor="#EF4444">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
+                                                    <Setter Property="TextColor" Value="#FF05A44C" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
             </Border>
         </Grid>
-
-        <Border Grid.Row="1" BackgroundColor="#782D856C" StrokeShape="RoundRectangle 10" Padding="15" StrokeThickness="0">
-            <VerticalStackLayout Spacing="8" >
-                <Label Text="Total Balance"
-                       FontFamily="OpenSansSemiBold"
-                       FontSize="20"
-                       FontAttributes="Bold"
-                       TextColor="White"
-                       Opacity="0.8" />
-
-                <Label Text="{Binding TotalBalance, StringFormat='${0:N2}'}"
-                       FontFamily="OpenSansSemiBold"
-                       FontSize="42"
-                       FontAttributes="Bold"
-                       TextColor="#FF0BE307" />
-
-                <Grid ColumnDefinitions="*, *" Margin="0, 10, 0, 0">    
-                    <VerticalStackLayout Grid.Column="0" Spacing="3">
-                        <Label Text="Income" TextColor="#FF05A44C" FontSize="16" FontAttributes="Bold" />                  
-                        <Label Text="{Binding TotalIncome, StringFormat='${0:N2}'}" TextColor="White" FontSize="20" FontAttributes="Bold" Margin="0,4,0,0" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Grid.Column="1" Spacing="3">
-                        <Label Text="Expenses" TextColor="#FFDB4646" FontSize="16" FontAttributes="Bold" /> 
-                        <Label Text="{Binding TotalExpenses, StringFormat='${0:N2}'}" TextColor="White" FontSize="20" FontAttributes="Bold" Margin="0,4,0,0" />
-                    </VerticalStackLayout>
-                </Grid>
-            </VerticalStackLayout>
-        </Border>
-
-        <Border Grid.Row="2" BackgroundColor="#111827" StrokeShape="RoundRectangle 24" Padding="24" StrokeThickness="1" Stroke="#FF473F7D">
-            <VerticalStackLayout HorizontalOptions="Center" Spacing="16">
-                <Label Text="Monthly Budget Usage" TextColor="#6B7280" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
-                
-                <Label Text="{Binding BudgetUsageFraction, StringFormat='{0:P0} Used'}" TextColor="#FF05A44C" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
-                <ProgressBar Progress="{Binding BudgetUsageFraction}" ProgressColor="#FF05A44C" HeightRequest="12" Margin="0,10,0,0" />
-                
-                <Border BackgroundColor="#065F46" StrokeShape="RoundRectangle 16" Padding="12,6" StrokeThickness="0" HorizontalOptions="Center">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
-                        <Label Text="%" TextColor="#FBBF24" VerticalOptions="Center"/>
-                        <Label Text="Spending Percentage" Grid.Column="1" TextColor="White" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
-                    </Grid>
-                </Border>
-            </VerticalStackLayout>
-        </Border>
-        
-        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="16">
-           
-            <controls:ActionCard Grid.Column="0" 
-                         IconText="+" 
-                         TitleText="Add Transaction" 
-                         TitleColor="#FF05A44C"
-                         CardStroke="#FF50CE26"
-                         CardBackground="#1143F43A"
-                         Command="{Binding AddTransactionCommand}" /> 
-            <controls:ActionCard Grid.Column="1" 
-                         IconText="OO" 
-                         TitleText="View Budgets" 
-                         TitleColor="#2563EB"
-                         CardStroke="#FF1C60BF"
-                         CardBackground="#0F172A"
-                         Command="{Binding ViewBudgetsCommand}" /> 
-        </Grid>
-        
-        <Border Grid.Row="4" Margin="0,5,0,0" BackgroundColor="#0F172A" 
-            StrokeShape="RoundRectangle 15" Padding="15" 
-            StrokeThickness="1" Stroke="#FF473F7D">
-            <VerticalStackLayout Spacing="10">                
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Recent" FontSize="20" FontAttributes="Bold" 
-                        TextColor="White" VerticalOptions="Center"/>
-                    <Label Text="See all.." TextColor="#FF05A44C" 
-                        FontAttributes="Bold" Grid.Column="1" 
-                        VerticalOptions="Center" FontSize="18" />
-                </Grid>
-
-                <CollectionView ItemsSource="{Binding RecentTransactions}">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate x:DataType="models:Transaction">
-                            <VerticalStackLayout BackgroundColor="#0F172A" Padding="10,0" Margin="0,0,0,16">
-                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
-                            
-                                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Start">
-                                        <Label Text="{Binding Title}" 
-                                               FontAttributes="Bold" 
-                                               TextColor="White" FontSize="16" />
-                                        <Label Text="{Binding TimestampText}"
-                                               FontSize="15" TextColor="#94A3B8" 
-                                               Margin="0,2,0,0" />
-                                    </VerticalStackLayout>
-
-                                    <Label Grid.Column="2" 
-                                        Text="{Binding Amount, StringFormat='${0:N2}'}" 
-                                        FontAttributes="Bold" 
-                                        FontSize="16" 
-                                        VerticalOptions="Center" 
-                                        HorizontalOptions="End"
-                                        TextColor="#EF4444">
-                                        <Label.Triggers>
-                                            <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
-                                                <Setter Property="TextColor" Value="#FF05A44C" />
-                                            </DataTrigger>
-                                        </Label.Triggers>
-                                    </Label>
-                                </Grid>
-                            </VerticalStackLayout>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </VerticalStackLayout>
-        </Border>
-    </Grid>
     </ScrollView> 
 </ContentPage>

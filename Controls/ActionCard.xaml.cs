@@ -3,7 +3,7 @@ namespace FinanceTrackerApp.Controls;
 
 public partial class ActionCard : ContentView
 {
-    // Property for the Icon text e.g + or OO
+
     public static readonly BindableProperty IconTextProperty = BindableProperty.Create(
         nameof(IconText), typeof(string), typeof(ActionCard), string.Empty);
     public string IconText
@@ -32,7 +32,7 @@ public partial class ActionCard : ContentView
 
     // Property for the Border's Background Color
     public static readonly BindableProperty CardBackgroundProperty = BindableProperty.Create(
-        nameof(CardBackground), typeof(Color), typeof(ActionCard), Color.FromArgb("#0F172A")); // Default dark blue
+        nameof(CardBackground), typeof(Color), typeof(ActionCard), Color.FromArgb("#0F172A")); 
     public Color CardBackground
     {
         get { return (Color)GetValue(CardBackgroundProperty); }

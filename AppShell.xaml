@@ -34,7 +34,7 @@
             ContentTemplate="{DataTemplate views:TransactionsPage}"
             Route="TransactionsPage" />
     </Tab>
-    <Tab Title="Budget">
+    <Tab Title="Budgets">
         <ShellContent
             ContentTemplate="{DataTemplate views:BudgetPage}"
             Route="BudgetPage" />
