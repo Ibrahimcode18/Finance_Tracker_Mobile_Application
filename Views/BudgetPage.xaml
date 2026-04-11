@@ -6,77 +6,102 @@
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              x:DataType="viewmodels:BudgetPageViewModel"
              Title="Budgets"
-             BackgroundColor="#FF1C1C1C">
-    <Grid RowDefinitions="Auto, Auto, *" Padding="20"> 
-        <Grid Grid.Row="0" Margin="0,0,0,20">
-            <Border HorizontalOptions="End" BackgroundColor="#064E3B" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,6">
-                <Label Text="{Binding CurrentMonthText}" TextColor="#FF05A44C" FontAttributes="Bold" FontSize="12"/>
-            </Border>
-        </Grid>
-        
-        <Border Grid.Row="1" BackgroundColor="#782D856C" 
-            StrokeThickness="0" StrokeShape="RoundRectangle 10" 
-            Padding="20" Margin="0,0,0,20">
-            <VerticalStackLayout Spacing="12">
-                <Grid ColumnDefinitions="*, Auto">
-                    <VerticalStackLayout Grid.Column="0">
-                        <Label Text="Total Spent" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold"/>
-                        <Label Text="{Binding TotalSpent, StringFormat='${0:F2}'}" TextColor="White" FontSize="28" FontAttributes="Bold"/>
-                    </VerticalStackLayout>
-                    
-                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
-                        <Label Text="Total Budget" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold" HorizontalOptions="End"/>
-                        <Label Text="{Binding TotalBudget, StringFormat='${0:F2}'}" TextColor="#FF05A44C" FontSize="24" FontAttributes="Bold" HorizontalOptions="End"/>
-                    </VerticalStackLayout>
-                </Grid>
-
-                <ProgressBar Progress="{Binding TotalFractionSpent}" ProgressColor="#3B82F6" BackgroundColor="#1E293B" HeightRequest="8" />
-                <Label Text="{Binding RemainingTotalBudget, StringFormat='${0:F2} remaining for this month'}" TextColor="#94A3B8" FontSize="12" FontAttributes="Bold"/>
-            </VerticalStackLayout>
-        </Border>
-        
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Budgets}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="viewmodels:BudgetViewDisplay">
-                    <Border BackgroundColor="#1E293B" StrokeThickness="0" 
-                        StrokeShape="RoundRectangle 16" Padding="16" Margin="0,0,0,12">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer 
-                                Command="{Binding BindingContext.EditBudgetLimitCommand, 
-                                Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
-                                CommandParameter="{Binding .}" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="12">
-                            
-                            <Grid ColumnDefinitions="*, Auto">
-                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                                    <Label Text="{Binding Category}" TextColor="White" 
-                                        FontSize="16" FontAttributes="Bold"/>
-                                    <Label Text="{Binding SpendText}" TextColor="#94A3B8" 
-                                        FontSize="12" FontAttributes="Bold"/>
-                                </VerticalStackLayout>
-
-                                <Border Grid.Column="1" VerticalOptions="Center" 
-                                    BackgroundColor="{Binding StatusBgColor}" 
-                                    StrokeThickness="0" 
-                                    StrokeShape="RoundRectangle 12" 
-                                    Padding="8,4">
-                                    <Label Text="{Binding StatusText}" 
-                                        TextColor="{Binding StatusTextColor}" 
-                                        FontSize="12" 
-                                        FontAttributes="Bold"/>
-                                </Border>
-                            </Grid>
-        
-                            <ProgressBar Progress="{Binding FractionSpent}" 
-                                ProgressColor="{Binding ProgressColor}" 
-                                BackgroundColor="#0F172A" 
-                                HeightRequest="6"/>
-                            
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightPageBackground}, Dark={StaticResource DarkPageBackground}}">
+    <ScrollView>
+        <Grid RowDefinitions="Auto, Auto, *" Padding="20,20,20,0"> 
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Border HorizontalOptions="End" 
+                    BackgroundColor="#FF077759" 
+                    StrokeThickness="0" 
+                    StrokeShape="RoundRectangle 12" 
+                    Padding="12,6">
+                    <Label Text="{Binding CurrentMonthText}" 
+                        TextColor="White" 
+                        FontAttributes="Bold" 
+                        FontSize="18"/>
+                </Border>
+            </Grid>
+            
+            <Border Grid.Row="1" BackgroundColor="#FF118117" 
+                StrokeThickness="0" StrokeShape="RoundRectangle 10" 
+                Padding="20" Margin="0,0,0,20">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Total Spent" TextColor="White" 
+                                FontSize="14" FontAttributes="Bold"/>
+                            <Label Text="{Binding TotalSpent, StringFormat='${0:F2}'}" 
+                                TextColor="White" FontSize="28" FontAttributes="Bold"/>
                         </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </Grid>
+                        
+                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                            <Label Text="Total Budget" TextColor="White" 
+                                FontSize="14" FontAttributes="Bold" HorizontalOptions="End"/>
+                            <Label Text="{Binding TotalBudget, StringFormat='${0:F2}'}" 
+                                TextColor="White" FontSize="28" 
+                                FontAttributes="Bold" HorizontalOptions="End"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <ProgressBar Progress="{Binding TotalFractionSpent}" 
+                        ProgressColor="#3B82F6" 
+                        BackgroundColor="#1E293B" 
+                        HeightRequest="8" />
+                    <Label Text="{Binding RemainingTotalBudget, StringFormat='${0:F2} remaining for this month'}" 
+                        TextColor="White" 
+                        FontSize="14" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Border>
+            
+            <CollectionView Grid.Row="2" ItemsSource="{Binding Budgets}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:BudgetViewDisplay">
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                            Dark={StaticResource DarkCardBackground}}"
+                            Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}" 
+                            StrokeThickness="{AppThemeBinding Light=1, Dark=0}" 
+                            StrokeShape="RoundRectangle 16" Padding="16" Margin="0,0,0,12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding BindingContext.EditBudgetLimitCommand, 
+                                    Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="12">
+                                
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                        <Label Text="{Binding Category}" 
+                                            TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                                            Dark={StaticResource DarkPrimaryText}}" 
+                                            FontSize="18" FontAttributes="Bold"/>
+                                        <Label Text="{Binding SpendText}" TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                                            Dark={StaticResource DarkSecondaryText}}" 
+                                            FontSize="14" FontAttributes="Bold"/>
+                                    </VerticalStackLayout>
+
+                                    <Border Grid.Column="1" VerticalOptions="Center" 
+                                        BackgroundColor="{Binding StatusBgColor}" 
+                                        StrokeThickness="0" 
+                                        StrokeShape="RoundRectangle 12" 
+                                        Padding="8,4">
+                                        <Label Text="{Binding StatusText}" 
+                                            TextColor="{Binding StatusTextColor}" 
+                                            FontSize="14" 
+                                            FontAttributes="Bold"/>
+                                    </Border>
+                                </Grid>
+            
+                                <ProgressBar Progress="{Binding FractionSpent}" 
+                                    ProgressColor="{Binding ProgressColor}" 
+                                    BackgroundColor="#0F172A" 
+                                    HeightRequest="6"/>
+                                
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </ScrollView>
 </ContentPage>
