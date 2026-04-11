@@ -4,36 +4,57 @@
              x:Class="FinanceTrackerApp.Views.LoginPage"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              x:DataType="viewmodels:LoginPageViewModel"
-             BackgroundColor="#FF1C1C1C">
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightPageBackground}, 
+             Dark={StaticResource DarkPageBackground}}">
 
         <VerticalStackLayout Spacing="28" Padding="30" VerticalOptions="Center">
             
             <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,0,0,20">
-                <Border BackgroundColor="#FF3CB106" StrokeThickness="0" StrokeShape="RoundRectangle 24" 
-                    HeightRequest="90" WidthRequest="90" HorizontalOptions="Center">
-                    <Label Text="FT" FontSize="60" HorizontalOptions="Center" 
-                        TextColor="white" FontAttributes="Bold"
+                <Border BackgroundColor="#FF3CB106" 
+                    StrokeThickness="0" 
+                    StrokeShape="RoundRectangle 24" 
+                    HeightRequest="90" 
+                    WidthRequest="90" 
+                    HorizontalOptions="Center">
+                    <Label Text="FT" 
+                        FontSize="60" 
+                        HorizontalOptions="Center" 
+                        TextColor="white" 
+                        FontAttributes="Bold"
                         VerticalOptions="Center"/>
                 </Border>
-                <Label Text="Welcome Back" TextColor="White" FontSize="34" 
+                <Label Text="Welcome Back" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                    Dark={StaticResource DarkPrimaryText}}" FontSize="34" 
                     FontAttributes="Bold" HorizontalOptions="Center"/>
-                <Label Text="Sign in to track your finances" TextColor="#94A3B8" 
-                    FontSize="16" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="Sign in to track your finances" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                    Dark={StaticResource DarkSecondaryText}}"
+                    FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
             </VerticalStackLayout>
 
-            <Border BackgroundColor="#1E293B" StrokeThickness="0" 
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}"
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}"  
                 StrokeShape="RoundRectangle 12" Padding="16,4">
                 <Entry Text="{Binding Email}" FontSize="20" 
                     FontAttributes="Bold" Placeholder="Email address" 
                     PlaceholderColor="#6B7280" 
-                    TextColor="White" Keyboard="Email"/>
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                    Dark={StaticResource DarkPrimaryText}}" Keyboard="Email"/>
             </Border>
 
-            <Border BackgroundColor="#1E293B" StrokeThickness="0" 
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}"
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}"  
                 StrokeShape="RoundRectangle 12" Padding="16,4">
                 <Entry Text="{Binding Password}" FontSize="20" 
                     FontAttributes="Bold" Placeholder="Password" 
-                    PlaceholderColor="#6B7280" TextColor="White" 
+                    PlaceholderColor="#6B7280" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                    Dark={StaticResource DarkPrimaryText}}" 
                     IsPassword="True"/>
             </Border>
 
