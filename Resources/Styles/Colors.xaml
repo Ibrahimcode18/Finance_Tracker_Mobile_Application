@@ -41,4 +41,23 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <Color x:Key="DarkPageBackground">#FF1C1C1C</Color>
+    <Color x:Key="LightPageBackground">#FFF1F6FB</Color>
+
+    <Color x:Key="LightCardBackground">#FFFFFF</Color>
+    <Color x:Key="LightCardBorder">#FFD7DCE3</Color>
+    <Color x:Key="LightPrimaryText">#0F172A</Color>
+    <Color x:Key="LightSecondaryText">#64748B</Color>
+
+    <Color x:Key="TranCardLightBackground">#FF30B928</Color>
+    <Color x:Key="BudCardLightBackground">#FF163888</Color>
+    
+    <Color x:Key="TranCardDarkBackground">#1143F43A</Color>
+    <Color x:Key="TranTextColorDark">#FF05A44C</Color>
+    <Color x:Key="BudCardDarkBackground">#0F172A</Color>
+    <Color x:Key="BudTextColorDark">#2563EB</Color>
+    <Color x:Key="DarkCardBackground">#1E293B</Color>
+    <Color x:Key="DarkPrimaryText">#FFFFFF</Color>
+    <Color x:Key="DarkSecondaryText">#94A3B8</Color>
 </ResourceDictionary>

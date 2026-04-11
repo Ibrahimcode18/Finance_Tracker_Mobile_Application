@@ -5,7 +5,8 @@
              x:Class="FinanceTrackerApp.Views.ProfilePage"
              xmlns:viewmodels="clr-namespace:FinanceTrackerApp.ViewModels"
              x:DataType="viewmodels:ProfilePageViewModel"
-             BackgroundColor="#FF1C1C1C"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightPageBackground}, 
+                Dark={StaticResource DarkPageBackground}}"
              Title="Profile">
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior 
@@ -16,8 +17,13 @@
     
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
 
-        <Border Grid.Row="0" BackgroundColor="#1E293B" StrokeThickness="0" 
-            StrokeShape="RoundRectangle 20" Padding="20" Margin="0,0,0,24">
+        <Border Grid.Row="0" 
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+            StrokeThickness="{AppThemeBinding Light=1, Dark=0}" 
+            StrokeShape="RoundRectangle 20" 
+            Padding="20" 
+            Margin="0,0,0,24">
             <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
                 
                 <Border BackgroundColor="#0EA5E9" StrokeThickness="0" 
@@ -28,43 +34,77 @@
                         VerticalOptions="Center"/>
                 </Border>
                 
-                <Label Text="{Binding Fullname}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
-                <Label Text="{Binding Email}" TextColor="#94A3B8" FontSize="18" HorizontalOptions="Center"/>
+                <Label Text="{Binding Fullname}" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText},
+                        Dark={StaticResource DarkPrimaryText}}" 
+                    FontSize="24" 
+                    FontAttributes="Bold" 
+                    HorizontalOptions="Center"/>
+                <Label Text="{Binding Email}" 
+                    TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                        Dark={StaticResource DarkSecondaryText}}" 
+                    FontSize="18" 
+                    HorizontalOptions="Center"/>
                 
             </VerticalStackLayout>
         </Border>
 
         <VerticalStackLayout Grid.Row="1" Spacing="12">
             
-            <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}" 
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}" 
+                StrokeShape="RoundRectangle 16" Padding="16">
                 <Grid ColumnDefinitions="*, Auto">
                     <Label Grid.Column="0" Text="Dark Mode" 
-                        TextColor="White" FontSize="16" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                            Dark={StaticResource DarkPrimaryText}}" 
+                        FontSize="16" 
                         FontAttributes="Bold" VerticalOptions="Center"/>
-                    <Switch Grid.Column="1" IsToggled="{Binding IsDarkMode}" OnColor="#FF05A44C" ThumbColor="White"/>
+                    <Switch Grid.Column="1" 
+                        IsToggled="{Binding IsDarkMode}" 
+                        OnColor="#FF05A44C" 
+                        ThumbColor="{AppThemeBinding Light=#475569, Dark=White}"/>
                 </Grid>
             </Border>
 
-            <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}" 
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}" 
+                StrokeShape="RoundRectangle 16" Padding="16">
                 <Grid ColumnDefinitions="*, Auto">
                     <Label Grid.Column="0" Text="Notifications" 
-                        TextColor="White" FontSize="16" FontAttributes="Bold" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                            Dark={StaticResource DarkPrimaryText}}" 
+                        FontSize="16" FontAttributes="Bold" 
                         VerticalOptions="Center"/>
-                    <Switch Grid.Column="1" IsToggled="{Binding IsNotifications}" 
-                        OnColor="#FF05A44C" ThumbColor="White"/>
+                    <Switch Grid.Column="1" 
+                        IsToggled="{Binding IsNotifications}" 
+                        OnColor="#FF05A44C" 
+                        ThumbColor="{AppThemeBinding Light=#475569, Dark=White}"/>
                 </Grid>
             </Border>
 
-            <Border BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
+                Dark={StaticResource DarkCardBackground}}" 
+                StrokeThickness="{AppThemeBinding Light=1, Dark=0}"
+                Stroke="{AppThemeBinding Light={StaticResource LightCardBorder}, Dark=Transparent}" 
+                StrokeShape="RoundRectangle 16" Padding="16">
                 <Grid ColumnDefinitions="*, Auto">
-                    <Label Grid.Column="0" Text="Currency" TextColor="White" 
+                    <Label Grid.Column="0" Text="Currency" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                        Dark={StaticResource DarkPrimaryText}}" 
                         FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
                     <Grid Grid.Column="1" ColumnDefinitions="Auto, Auto">
                         <Picker ItemsSource="{Binding Currencies}" 
                             SelectedItem="{Binding SelectedCurrency, Mode=TwoWay}" 
-                            TextColor="#94A3B8" BackgroundColor="Transparent" 
+                            TextColor="{AppThemeBinding Light={StaticResource LightPrimaryText}, 
+                                Dark={StaticResource DarkPrimaryText}}" BackgroundColor="Transparent" 
                             MinimumWidthRequest="60" ZIndex="2"/>
-                        <Label Grid.Column="1" Text="V" TextColor="#6B7280" 
+                        <Label Grid.Column="1" Text="V" TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, 
+                            Dark={StaticResource DarkSecondaryText}}" 
                             FontSize="12" VerticalOptions="Center" 
                             InputTransparent="True" ZIndex="1"/>
                     </Grid>

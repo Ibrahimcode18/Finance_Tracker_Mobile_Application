@@ -9,4 +9,11 @@ public partial class HomePage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        var viewModel = (HomePageViewModel)BindingContext;
+        viewModel.LoadDataCommand.Execute(null);
+    }
 }
