@@ -22,30 +22,29 @@ public partial class ProfilePageViewModel : BaseViewModel
     [ObservableProperty]
     public partial string SelectedCurrency { get; set; }
 
+    [ObservableProperty]
     private bool _isDarkMode = true;
-
-    public bool IsDarkMode
-    {
-        get => _isDarkMode;
-        set
-        {
-            SetProperty(ref _isDarkMode, value);
-            if (Application.Current != null)
-            {
-                Application.Current.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;
-            }
-        }
-    }
 
     public ProfilePageViewModel(IAuthService authService)
     {
         _authService = authService;
+        _isDarkMode = Preferences.Get("IsDarkModePref", true);
         Currencies.Add("USD");
         Currencies.Add("GBP");
         Currencies.Add("NGN");
         SelectedCurrency = "USD";
 
         LoadUserData();
+    }
+    
+    partial void OnIsDarkModeChanged(bool value)
+    {
+        if (Application.Current != null)
+        {
+            Application.Current.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;
+            
+            Preferences.Set("IsDarkModePref", value);
+        }
     }
 
     [RelayCommand]
