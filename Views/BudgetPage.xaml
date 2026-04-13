@@ -53,7 +53,8 @@
                 </VerticalStackLayout>
             </Border>
             
-            <CollectionView Grid.Row="2" ItemsSource="{Binding Budgets}">
+            <CollectionView Grid.Row="2" ItemsSource="{Binding Budgets}"
+                SelectionMode="None">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="viewmodels:BudgetViewDisplay">
                         <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBackground}, 
