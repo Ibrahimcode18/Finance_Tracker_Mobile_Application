@@ -28,6 +28,7 @@ namespace FinanceTrackerApp.Services
                 }
             };
             await _supabase.Auth.SignUp(email, password, signUpOptions);
+            await _supabase.Auth.SignIn(email, password);   // This is added to immediately signin the user and get the session data.
         }
 
         public async Task SignOutAsync()

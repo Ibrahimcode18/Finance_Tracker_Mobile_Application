@@ -39,7 +39,7 @@ public class DatabaseService : IDatabaseService
     // Budgets
     public async Task<List<BudgetModel>> GetBudgetsAsync()
     {
-        var response = await _supabaseClient.From<BudgetModel>().Get();
+        var response = await _supabaseClient.From<BudgetModel>().Order(b => b.Category, Postgrest.Constants.Ordering.Ascending).Get();
         return response.Models;
     }
 
