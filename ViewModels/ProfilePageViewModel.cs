@@ -60,6 +60,7 @@ public partial class ProfilePageViewModel : BaseViewModel
     {
         await Shell.Current.DisplayAlertAsync("Sign Out", "Do you want to leave?", "OK");
         await _authService.SignOutAsync();
-        await Shell.Current.GoToAsync("//Login");
+
+        Application.Current.MainPage = new AppShell();
     }
 }
