@@ -99,13 +99,25 @@ The app uses these primary NuGet packages:
 
 ---
 
-## ⚙️ Configuration
+## ⚙️ Configuration & Security
 
-The Supabase connection is configured in `Constants.cs`:
+To safely decouple infrastructure settings and prevent API credentials from being leaked into public version control, this project abstracts keys into a configuration file.
 
-- `SupabaseUrl`
-- `SupabaseAnonKey`
+### Setup Instructions
 
+1. Create a file named `Constants.cs` at the root level of your project directory.
+2. Ensure `Constants.cs` is added to your local `.gitignore` file before committing code.
+3. Populate the file with the following C# code structure, replacing the placeholders with your unique Supabase credentials found in your project dashboard:
+
+```csharp
+namespace FinanceTrackerApp;
+
+public static class Constants
+{
+    public const string SupabaseUrl = "your-supabase-url";
+    public const string SupabaseAnonKey = "your-anon-key";
+}
+```
 > For production use, replace these values with your own Supabase project credentials and keep them secure.
 
 ---
