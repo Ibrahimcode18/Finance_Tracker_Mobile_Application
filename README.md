@@ -1,5 +1,16 @@
-# FINANCE TRACKER MOBILE APPLICATION
+# FT FINANCE TRACKER MOBILE APPLICATION
 
+A cross-platform .NET MAUI personal finance tracker with Supabase-backed authentication and data storage.
+
+---
+
+## 🚀 Project Overview & Motivation
+
+`FinanceTrackerApp` is built with .NET MAUI and designed to run on Android
+
+It provides authenticated user access, transaction management, monthly budgets, and profile information from a unified mobile/desktop UI.
+
+---
 ## MOTIVATION
 University life is very busy, often leaving students with little time to manage their finances. Between classes and studying, students often choose quick, easy meals like fast food. Although these meals seem cheap at the time, these small daily costs add up to a big financial problem over time. In addition to daily food expenses, students also have to manage regular bills such as rent, electricity, transport and water. Trying to keep track of all these without a clear plan often causes overspending and financial worries.
 
@@ -7,4 +18,130 @@ To help with this problem, this mobile application **(FT)** was created as a pri
 
 The application is designed to be very flexible and easy to use. It allows users to set their own personalised monthly budgets and track where every penny goes. Knowing that people make mistakes, the app gives users full control to easily add, edit, or delete their transactions. Also, the app uses simple sorting options and colour-coded visuals. This ensures that users are instantly aware of their ongoing transactions and current financial standing at just a glance, making financial management a seamless part of their daily routine.
 
-To ensure the app continues to improve alongside its users, future updates will add several new features. These include support for multiple currencies for users in different countries, automatic reminders to encourage daily tracking, and detailed monthly spending reports that provide clear, data-driven insights into users' spending habits.
+
+---
+
+## ✨ Key Features
+
+- **User authentication**
+  - Email/password sign-in
+  - User registration with first name / last name metadata
+  - Sign out
+
+- **Transaction management**
+  - View transaction history
+  - Add new transactions
+  - Edit existing transactions
+  - Delete transactions
+
+- **Budget tracking**
+  - Fetch budgets by category
+  - Automatically add default budget categories each month
+  - Update budget limits
+
+- **Profile display**
+  - Show user full name
+  - Show user email
+  - Generate initials from user profile
+
+---
+
+## 🧩 Architecture
+
+- `AppShell.xaml`
+  - Defines app navigation structure
+  - Uses tabs for `Home`, `Transactions`, `Budgets`, `Profile`
+  - Login/Register pages are hidden from the main shell navigation and used as entry points
+
+- `MauiProgram.cs`
+  - Configures MAUI
+  - Registers services and pages with dependency injection
+  - Initializes Supabase client with session persistence
+
+- `Services/`
+  - `AuthService.cs` — manages Supabase auth operations
+  - `DatabaseService.cs` — manages Supabase CRUD operations for `TransactionModel` and `BudgetModel`
+
+- `Interfaces/`
+  - `IAuthService.cs`
+  - `IDatabaseService.cs`
+
+- `Models/`
+  - `TransactionModel.cs`
+  - `BudgetModel.cs`
+
+---
+
+## 📁 Main Pages
+
+- `Views/LoginPage.xaml`
+- `Views/RegisterPage.xaml`
+- `Views/HomePage.xaml`
+- `Views/TransactionsPage.xaml`
+- `Views/BudgetPage.xaml`
+- `Views/ProfilePage.xaml`
+- `Views/AddTransactionPage.xaml`
+- `Views/EditTransactionPage.xaml`
+
+---
+
+## 🔧 Dependencies
+
+The app uses these primary NuGet packages:
+
+- `CommunityToolkit.Maui`
+- `CommunityToolkit.Mvvm`
+- `Microsoft.Maui.Controls`
+- `gotrue-csharp`
+- `postgrest-csharp`
+- `supabase-csharp`
+- `Microsoft.Extensions.Logging.Debug`
+
+---
+
+## ⚙️ Configuration
+
+The Supabase connection is configured in `Constants.cs`:
+
+- `SupabaseUrl`
+- `SupabaseAnonKey`
+
+> For production use, replace these values with your own Supabase project credentials and keep them secure.
+
+---
+
+## 🛠️ Build & Run
+
+### Recommended
+Open `Mobile_App_Project.sln` in Visual Studio Code with .NET MAUI workloads installed.
+
+## Start Up Virtual Device
+Start your Android Emulator and Connect it to your Visual Studio Code
+
+### CLI
+From the project root:
+
+```powershell
+dotnet build
+dotnet run -f net10.0-android
+```
+
+---
+
+## 💡 Notes
+
+- `MauiXamlInflator` is enabled for source-gen XAML performance.
+- Uses `Supabase.Client` with `SessionHandler = new Helpers.SessionStorage()` to persist auth sessions.
+- Default budgets are created automatically by category for each month if none exist.
+
+---
+
+## 🧭 Useful Files
+
+- `FinanceTrackerApp.csproj` — project configuration and target platforms
+- `AppShell.xaml` — navigation layout
+- `MauiProgram.cs` — DI and app startup
+- `Services/AuthService.cs` — auth logic
+- `Services/DatabaseService.cs` — data access
+- `Constants.cs` — Supabase endpoint and keys
+
