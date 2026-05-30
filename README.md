@@ -4,7 +4,7 @@ A cross-platform .NET MAUI personal finance tracker with Supabase-backed authent
 
 ---
 
-## 🚀 Project Overview & Motivation
+## Project Overview & Motivation
 
 `FinanceTrackerApp` is built with .NET MAUI and designed to run on Android
 
@@ -21,7 +21,7 @@ The application is designed to be very flexible and easy to use. It allows users
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 - **User authentication**
   - Email/password sign-in
@@ -46,7 +46,7 @@ The application is designed to be very flexible and easy to use. It allows users
 
 ---
 
-## 🧩 Architecture
+## Architecture
 
 - `AppShell.xaml`
   - Defines app navigation structure
@@ -72,7 +72,7 @@ The application is designed to be very flexible and easy to use. It allows users
 
 ---
 
-## 📁 Main Pages
+## Main Pages
 
 - `Views/LoginPage.xaml`
 - `Views/RegisterPage.xaml`
@@ -99,7 +99,7 @@ The app uses these primary NuGet packages:
 
 ---
 
-## ⚙️ Configuration & Security
+## Configuration & Security
 
 To safely decouple infrastructure settings and prevent API credentials from being leaked into public version control, this project abstracts keys into a configuration file.
 
@@ -122,7 +122,7 @@ public static class Constants
 
 ---
 
-## 🛠️ Build & Run
+## Build & Run
 
 ### Recommended
 Open `Mobile_App_Project.sln` in Visual Studio Code with .NET MAUI workloads installed.
@@ -140,7 +140,7 @@ dotnet run -f net10.0-android
 
 ---
 
-## 💡 Notes
+## Notes
 
 - `MauiXamlInflator` is enabled for source-gen XAML performance.
 - Uses `Supabase.Client` with `SessionHandler = new Helpers.SessionStorage()` to persist auth sessions.
@@ -148,7 +148,7 @@ dotnet run -f net10.0-android
 
 ---
 
-## 🧭 Useful Files
+## Useful Files
 
 - `FinanceTrackerApp.csproj` — project configuration and target platforms
 - `AppShell.xaml` — navigation layout
